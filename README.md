@@ -16,16 +16,18 @@ Three prepared Instagram carousel packages, including exact slide copy, per-slid
 - [Post 02 — The Return](content/post-02-the-return.md)
 - [Post 03 — The One-Word Year](content/post-03-one-word-year.md)
 - [Shared production guide](content/production-guide.md)
+- [Open the interactive Carousel Studio](studio/index.html)
 - [Generated PNG/SVG carousel slides and animation files](assets/carousels/)
+- [Selected hero artwork sources](assets/carousel-art/)
 
-All copy in the post files is ready to paste. The shared guide defines the common prompt/layout conventions and animation technical spec; each post file provides its specific scenes and flow regions. The generated graphics use exact copy and are ready to review/export; every slide also has an editable SVG master.
+All copy in the post files is ready to paste. The shared guide defines the common prompt/layout conventions and animation technical spec; each post file provides its specific scenes and flow regions. The generated graphics use exact copy and are ready to review/export; every slide also has an editable SVG master. The first slide of each deck now features a selected, full-bleed hero illustration. The `studio/` page is an interactive local preview with keyboard navigation, filmstrips, alt text, copy-caption controls, SVG links, and asset downloads.
 
 ## Generated deliverables
 
 - `assets/carousels/01-midnight-replay/slide-01.png` … `slide-05.png` — 1080 × 1350 PNGs, with editable SVG masters alongside.
 - `assets/carousels/02-the-return/slide-01.png` … `slide-05.png` — 1080 × 1350 PNGs, with editable SVG masters alongside.
 - `assets/carousels/03-one-word-year/slide-01.png` … `slide-05.png` — 1080 × 1350 PNGs, with editable SVG masters alongside.
-- `assets/carousels/animations/` — `chairs-base.png`, `chairs-loop.gif`, `chairs-loop.mp4`, and matching `nebula-*` files. Loops use 24 frames at 25 fps; MP4s repeat for 5.76 seconds.
+- `assets/carousels/animations/` — `chairs-base.png`, `chairs-loop.gif`, `chairs-loop.mp4`, and matching `nebula-*` files. The approved hero stills are the animation source art; loops use 24 frames at 25 fps, with static handles, and MP4s repeat for 5.76 seconds.
 
 ## Rebuild
 

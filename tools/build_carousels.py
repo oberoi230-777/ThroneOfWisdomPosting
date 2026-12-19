@@ -9,14 +9,17 @@ from __future__ import annotations
 import math
 import random
 import textwrap
+import base64
+import io
 from pathlib import Path
 from xml.sax.saxutils import escape
 
 import imageio.v2 as imageio
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFont, ImageOps
 import subprocess
 import tempfile
+from artistic_details import draw_detail
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "assets" / "carousels"
@@ -119,13 +122,28 @@ def hatch(s: SVG, x, y, w, h, count=200, color="#DAD5CB", maxop=.65):
 
 def base(s: SVG, kind: str):
     if kind in ("etch", "hybrid-etch"):
-        s.rect(0,0,s.w,s.h,"#030303")
-        starfield(s, 80, s.h-180, 210, "#E8E4DC", .40)
+        s.add('<defs><radialGradient id="ink" cx="50%" cy="72%" r="78%"><stop offset="0" stop-color="#14100F"/><stop offset=".56" stop-color="#070708"/><stop offset="1" stop-color="#010102"/></radialGradient><radialGradient id="ember-haze"><stop stop-color="#D9381E" stop-opacity=".16"/><stop offset="1" stop-color="#D9381E" stop-opacity="0"/></radialGradient></defs>')
+        s.rect(0,0,s.w,s.h,"url(#ink)")
+        starfield(s, 55, s.h-130, 280, "#E8E4DC", .60)
+        # Fine printmaking dust and sparse directional hatch; intentionally no raster-like blocks.
+        for _ in range(180):
+            x=s.rng.randrange(30,s.w-30); y=s.rng.randrange(650,s.h-95)
+            s.line(x,y,x+s.rng.choice([1,2,3]),y-s.rng.choice([1,2,3]),"#D0C8B8",.65,s.rng.uniform(.10,.28))
     else:
-        s.add(f'<defs><linearGradient id="bg" x1="0" y1="0" x2="0.9" y2="1"><stop offset="0" stop-color="#090D1C"/><stop offset=".58" stop-color="{INDIGO}"/><stop offset="1" stop-color="#080A12"/></linearGradient><radialGradient id="warm"><stop stop-color="#F0C47B" stop-opacity=".65"/><stop offset="1" stop-color="#D89F55" stop-opacity="0"/></radialGradient><linearGradient id="veil" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#060812" stop-opacity=".97"/><stop offset=".72" stop-color="#070A13" stop-opacity=".86"/><stop offset="1" stop-color="#070A13" stop-opacity=".05"/></linearGradient></defs>')
+        s.add(f'<defs><linearGradient id="bg" x1="0" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="#080B18"/><stop offset=".42" stop-color="#131A31"/><stop offset=".78" stop-color="#222438"/><stop offset="1" stop-color="#080A12"/></linearGradient><radialGradient id="warm"><stop stop-color="#FFE1A2" stop-opacity=".93"/><stop offset=".18" stop-color="#D8A75F" stop-opacity=".48"/><stop offset="1" stop-color="#D89F55" stop-opacity="0"/></radialGradient><linearGradient id="veil" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#060812" stop-opacity=".97"/><stop offset=".72" stop-color="#070A13" stop-opacity=".86"/><stop offset="1" stop-color="#070A13" stop-opacity=".05"/></linearGradient><linearGradient id="aurora" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#546780" stop-opacity="0"/><stop offset=".48" stop-color="#77808A" stop-opacity=".16"/><stop offset=".74" stop-color="#C5A276" stop-opacity=".12"/><stop offset="1" stop-color="#546780" stop-opacity="0"/></linearGradient></defs>')
         s.rect(0,0,s.w,s.h,"url(#bg)")
-        starfield(s, 40, 1100, 150, "#DFD9CE", .47)
-        s.circle(s.w*.72,s.h*.52,s.w*.34,"#27314A",.16)
+        # Broad, quiet aurora veils and a soft celestial glow, built from layered curves.
+        s.path('M-80 410 C160 150 350 220 540 410 S890 650 1190 330 L1190 740 C870 850 680 610 500 520 S140 450 -80 760 Z',"url(#aurora)",0,1,"url(#aurora)")
+        s.add('<ellipse cx="780" cy="610" rx="420" ry="300" fill="url(#warm)" opacity=".42"/>')
+        starfield(s, 38, 1120, 235, "#E8E0D1", .70)
+        # Tiny cross-stars, soft notches of gilded light, and a few meteor traces.
+        for _ in range(24):
+            x=s.rng.randrange(45,s.w-45); y=s.rng.randrange(100,820)
+            if s.rng.random()<.45:
+                s.line(x-3,y,x+3,y,GOLD,.7,.36); s.line(x,y-3,x,y+3,GOLD,.7,.36)
+        for _ in range(5):
+            x=s.rng.randrange(70,s.w-100); y=s.rng.randrange(90,650)
+            s.line(x,y,x+ s.rng.randrange(9,22),y-s.rng.randrange(3,9),"#D9D5CE",.7,.3)
 
 
 def draw_scene(s: SVG, scene: str, etch: bool):
@@ -287,18 +305,49 @@ def draw_scene(s: SVG, scene: str, etch: bool):
             s.circle(x,y,s.rng.choice([.6,.9,1.2]),IVORY,s.rng.uniform(.12,.42))
 
 
+def cover_art_data(slug: str):
+    names={
+        "01-midnight-replay":"01-midnight-replay-cover.png",
+        "02-the-return":"02-the-return-cover.png",
+        "03-one-word-year":"03-one-word-year-cover.png",
+    }
+    source=ROOT/"assets"/"carousel-art"/names[slug]
+    image=Image.open(source).convert("RGB")
+    target=1080/1350
+    ratio=image.width/image.height
+    if ratio>target:
+        width=int(image.height*target); left=(image.width-width)//2
+        image=image.crop((left,0,left+width,image.height))
+    else:
+        height=int(image.width/target); top=(image.height-height)//2
+        image=image.crop((0,top,image.width,top+height))
+    image=image.resize((1080,1350),Image.Resampling.LANCZOS)
+    buf=io.BytesIO(); image.save(buf,format="JPEG",quality=93,optimize=True,progressive=True)
+    return "data:image/jpeg;base64,"+base64.b64encode(buf.getvalue()).decode("ascii")
+
+
 def render_slide(post, index, slide, scene):
     mode=post["mode"]
     etch=mode=="etch" or (mode=="hybrid" and index in (0,2,4))
     theme="etch" if etch else "cinema"
     s=SVG(1080,1350,seed=(index+1)*99+sum(map(ord,post["slug"])))
-    base(s, "etch" if etch else "cinema")
-    draw_scene(s,scene,etch)
-    # Ensure copy sits on a dark, quiet upper plane while retaining scene detail below.
-    s.add('<defs><linearGradient id="copyshade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#030407" stop-opacity=".99"/><stop offset=".72" stop-color="#030407" stop-opacity=".94"/><stop offset="1" stop-color="#030407" stop-opacity=".50"/></linearGradient></defs>')
-    s.rect(0,0,1080,875,"url(#copyshade)")
+    hero=(index==0)
+    if hero:
+        uri=cover_art_data(post["slug"])
+        s.add(f'<image x="0" y="0" width="1080" height="1350" preserveAspectRatio="none" href="{uri}"/>')
+    else:
+        base(s, "etch" if etch else "cinema")
+        draw_scene(s,scene,etch)
+        draw_detail(s,scene,etch)
+    # Restrained editorial veil keeps exact typography readable without burying the artwork.
+    if hero:
+        s.add('<defs><linearGradient id="copyshade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#030407" stop-opacity=".70"/><stop offset=".32" stop-color="#030407" stop-opacity=".42"/><stop offset=".56" stop-color="#030407" stop-opacity=".08"/><stop offset="1" stop-color="#030407" stop-opacity="0"/></linearGradient></defs>')
+        s.rect(0,0,1080,760,"url(#copyshade)")
+    else:
+        s.add('<defs><linearGradient id="copyshade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#030407" stop-opacity=".99"/><stop offset=".72" stop-color="#030407" stop-opacity=".94"/><stop offset="1" stop-color="#030407" stop-opacity=".50"/></linearGradient></defs>')
+        s.rect(0,0,1080,875,"url(#copyshade)")
     # Header
-    s.text_lines(["T H E   T H R O N E   O F   W I S D O M"],94,86,17,IVORY,22,"400","DejaVu Serif",.1,.94)
+    s.add(f'<text x="540" y="86" text-anchor="middle" fill="{IVORY}" opacity=".94" font-family="DejaVu Serif" font-size="17px" font-weight="400" letter-spacing="4px">THE THRONE OF WISDOM</text>')
     headline,support,body=slide
     hlines=wrap(headline,29)
     title_size=47 if len(hlines)<3 else 43
@@ -336,47 +385,24 @@ def render_slide(post, index, slide, scene):
 
 
 def animation_still(name: str, seed: int):
-    s=SVG(768,768,seed)
-    s.rect(0,0,768,768,"#030303")
-    starfield(s,35,700,115,"#E8E4DC",.32)
-    if name=="chairs":
-        # centered crescent and chairs, with enough whitespace for a square art source
-        s.circle(386,132,28,IVORY,.72); s.circle(398,122,27,"#030303",1)
-        for cx in (245,520):
-            s.path(f"M{cx-58} 570 L{cx-58} 455 Q{cx-55} 400 {cx} 400 Q{cx+55} 400 {cx+58} 455 L{cx+58} 570",IVORY,1.6,.8)
-            s.path(f"M{cx-50} 465 L{cx+50} 465 M{cx-53} 500 Q{cx} 488 {cx+53} 500 M{cx-46} 570 L{cx-54} 650 M{cx+46} 570 L{cx+54} 650",IVORY,1.1,.76)
-            hatch(s,cx-48,470,96,85,70,IVORY,.5)
-        s.path("M70 650 Q384 590 698 650",IVORY,1.1,.42)
-        s.circle(384,545,5,RED,.98)
-        hatch(s,160,430,448,200,130,IVORY,.45)
-    else:
-        cx,cy=384,275
-        for arm in range(4):
-            pts=[]
-            for i in range(70):
-                t=i/69*2.3*math.pi; r=15+t*23; a=t+arm*math.pi/2
-                pts.append((cx+math.cos(a)*r,cy+math.sin(a)*r*.55))
-            d='M'+' '.join((f'{x:.1f},{y:.1f}' if i==0 else f'L{x:.1f},{y:.1f}') for i,(x,y) in enumerate(pts))
-            s.path(d,IVORY,1,.33)
-            for _ in range(100):
-                t=s.rng.uniform(0,2.3*math.pi); r=18+t*22; a=t+arm*math.pi/2+s.rng.uniform(-.1,.1)
-                s.circle(cx+math.cos(a)*r,cy+math.sin(a)*r*.55,s.rng.choice([.7,1,1.4]),IVORY,s.rng.uniform(.25,.75))
-        s.circle(cx,cy,6,RED,.95)
-        s.circle(610,140,20,IVORY,.65); s.circle(618,133,19,"#030303",1)
-        s.path("M90 650 L210 590 L310 620 L384 565 L470 620 L560 585 L680 650",IVORY,1.4,.62)
-        s.circle(384,605,8,IVORY,.85)
-        s.path("M384 613 L384 648 M384 622 L371 634 M384 622 L397 634 M384 648 L374 661 M384 648 L394 661",IVORY,1.5,.72)
-        hatch(s,100,570,568,115,100,IVORY,.42)
-    s.text_lines(["@thethroneofwisdom"],24,744,12,IVORY,16,"400","DejaVu Serif",0,.78)
-    svg=s.finish()
+    # Use the selected full-detail hero art as the actual animation source, rather than
+    # drawing unrelated particles over a simplified substitute.
+    sources={"chairs":"01-midnight-replay-cover.png","nebula":"03-one-word-year-cover.png"}
+    source=ROOT/"assets"/"carousel-art"/sources[name]
+    image=Image.open(source).convert("RGB")
+    image=ImageOps.fit(image,(768,768),method=Image.Resampling.LANCZOS,centering=(.5,.5))
+    draw=ImageDraw.Draw(image)
+    font=ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf",11)
+    draw.text((24,738),"@thethroneofwisdom",font=font,fill=(220,215,205),stroke_width=0)
     path=OUT/"animations"/f"{name}-base.png"
     path.parent.mkdir(parents=True,exist_ok=True)
-    raster_svg(svg,path,768,768)
+    image.save(path,optimize=True)
     return path
 
 
 def make_loop(base_path: Path, name: str, seed: int):
     im=Image.open(base_path).convert("RGB")
+    footer=im.crop((0,728,768,768))
     arr=np.asarray(im)
     gray=arr.max(axis=2)
     ys,xs=np.where(gray>115)
@@ -385,7 +411,7 @@ def make_loop(base_path: Path, name: str, seed: int):
     rng=random.Random(seed)
     pts=[]
     for x,y in zip(xs.tolist(),ys.tolist()):
-        if rng.random() > .70: continue
+        if y >= 728 or rng.random() > .70: continue
         color=tuple(int(v) for v in arr[y,x])
         if color[0]>100 and color[0]>color[1]*1.25:
             kind="ember"
@@ -393,20 +419,24 @@ def make_loop(base_path: Path, name: str, seed: int):
             kind="mark"
         life=rng.choice((12,24)); phase=rng.randrange(24)
         if name=="chairs":
-            # gentle upward field with slight fan from scene centre
+            # Gentle upward field with a subtle outward fan from the ground.
             vx=(x-384)/384*.34; vy=-1.0
-            # protect recognition-critical chair/moon/ember contours
-            protected=(abs(x-384)<14 and 515<y<565) or (abs(y-132)<32 and 350<x<420) or (300<x<470 and 532<y<560)
+            # Keep the chairs, crescent and ember nearly fixed for instant recognition.
+            protected=(80<x<340 and 300<y<625) or (428<x<690 and 300<y<625) or (abs(x-384)<18 and 475<y<520) or (abs(x-384)<36 and 340<y<390)
         else:
-            # Smooth regional blend: spiral nebula, moon radial, rise for figure/ground.
-            dx=x-384; dy=y-275; rr=max(1,math.hypot(dx,dy))
-            if y<390 and 185<x<590:
+            # Smooth regional blend, aligned to the selected image: spiral core ~(.50,.35),
+            # moon upper-right, figure lower-left-of-centre, and rising ground.
+            core_x,core_y=388,271
+            dx=x-core_x; dy=y-core_y; rr=max(1,math.hypot(dx,dy))
+            if y<430 and 145<x<630:
                 vx=dx/rr*.78 - dy/rr*.12; vy=dy/rr*.78 + dx/rr*.12
-            elif x>560 and y<190:
-                mx=x-610; my=y-140; mr=max(1,math.hypot(mx,my)); vx=mx/mr*.55; vy=my/mr*.55
+            elif x>585 and y<150:
+                mx=x-650; my=y-45; mr=max(1,math.hypot(mx,my)); vx=mx/mr*.55; vy=my/mr*.55
+            elif y>590 and x<440:
+                vx=(x-246)/384*.24; vy=-.78
             else:
                 vx=(x-384)/384*.28; vy=-.82
-            protected=(abs(x-384)<14 and 250<y<305) or (abs(x-610)<24 and abs(y-140)<24) or (360<x<408 and 585<y<668)
+            protected=(abs(x-core_x)<30 and abs(y-core_y)<25) or (abs(x-650)<42 and abs(y-45)<35) or (270<x<345 and 625<y<720) or (200<x<300 and 660<y<715)
         speed=rng.uniform(1.5,4.8)
         if protected: speed*=.17
         if rng.random()<.035 and not protected: speed=rng.uniform(7,12)
@@ -429,6 +459,7 @@ def make_loop(base_path: Path, name: str, seed: int):
                     tx=int(round(vx*.4)); ty=int(round(vy*.4))
                     draw.line((x0-tx,y0-ty,x0,y0),fill=c,width=1)
                 else: draw.point((x0,y0),fill=c)
+        frame.paste(footer,(0,728))
         frames.append(frame)
     gif=base_path.with_name(f"{name}-loop.gif")
     frames[0].save(gif,save_all=True,append_images=frames[1:],duration=40,loop=0,disposal=2,optimize=True)
