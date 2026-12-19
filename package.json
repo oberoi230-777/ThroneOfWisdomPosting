@@ -4,6 +4,7 @@
   "version": "1.0.0",
   "description": "SVG-to-PNG renderer for the prepared Instagram carousel artwork",
   "scripts": {
+    "studio": "python3 -m http.server 4173 --bind 0.0.0.0 --directory .",
     "build:art": "python3 tools/build_carousels.py"
   },
   "devDependencies": {

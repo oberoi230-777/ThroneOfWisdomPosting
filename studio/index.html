@@ -4,80 +4,95 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#11131a">
-  <title>The Throne of Wisdom — Carousel Studio</title>
-  <link rel="stylesheet" href="studio.css">
+  <title>Throne of Wisdom — Content Studio</title>
+  <link rel="stylesheet" href="dashboard.css">
 </head>
 <body>
-  <div class="ambient ambient-one" aria-hidden="true"></div>
-  <div class="ambient ambient-two" aria-hidden="true"></div>
-  <header class="topbar">
-    <a class="wordmark" href="#top" aria-label="The Throne of Wisdom, home">
-      <span class="sigil" aria-hidden="true">✳</span>
-      <span>THE THRONE <i>OF</i> WISDOM</span>
-    </a>
-    <div class="topbar-right"><span class="live-dot"></span><span>CAROUSEL STUDIO</span><span class="topbar-divider"></span><span class="edition">FIELD NOTES · 2026</span></div>
-  </header>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#overview" aria-label="Throne of Wisdom Content Studio home"><span class="brand-mark">✳</span><span class="brand-copy">THE THRONE<br><i>OF WISDOM</i></span></a>
+      <div class="workspace-switch"><span class="workspace-avatar">W</span><span><small>WORKSPACE</small><strong>The Throne of Wisdom</strong></span><span class="switch-chev">⌄</span></div>
+      <p class="nav-caption">WORKSPACE</p>
+      <nav class="side-nav" aria-label="Main navigation">
+        <button class="nav-link is-active" data-view="overview"><span class="nav-icon">◫</span>Overview</button>
+        <button class="nav-link" data-view="posts"><span class="nav-icon">▤</span>All posts<span class="nav-count" id="post-count-nav"></span></button>
+        <button class="nav-link" data-view="calendar"><span class="nav-icon">▦</span>Calendar</button>
+        <button class="nav-link" data-view="library"><span class="nav-icon">▧</span>Asset library</button>
+      </nav>
+      <div class="sidebar-divider"></div>
+      <p class="nav-caption">QUICK CREATE</p>
+      <button class="quick-create" id="sidebar-new"><span>＋</span> New carousel</button>
+      <div class="sidebar-spacer"></div>
+      <div class="autosave"><span class="save-dot"></span><span><strong>Saved locally</strong><small id="save-time">Changes stay in this browser</small></span></div>
+      <div class="sidebar-bottom"><button id="import-workspace" class="side-utility">↥ Import workspace</button><button id="export-workspace" class="side-utility">↧ Export backup</button><input type="file" id="import-file" accept="application/json,.json" hidden></div>
+      <a class="repo-link" href="../README.md">Production guide <span>↗</span></a>
+    </aside>
 
-  <main id="top">
-    <section class="intro">
-      <div>
-        <p class="eyebrow">THREE STORIES FOR A QUIETER MIND</p>
-        <h1>Thoughtful things,<br><em>beautifully told.</em></h1>
-      </div>
-      <p class="intro-note">A small library of reflections on the moments<br class="desktop-only"> we carry, the thoughts that wander, and the<br class="desktop-only"> intentions we choose.</p>
-    </section>
+    <main class="main-area">
+      <header class="topbar">
+        <div class="breadcrumb"><span>CONTENT</span><b>/</b><strong id="crumb-current">Overview</strong></div>
+        <div class="top-actions"><label class="search-box"><span>⌕</span><input id="global-search" type="search" placeholder="Search posts..." aria-label="Search posts"><kbd>⌘ K</kbd></label><button class="icon-button" id="top-export" title="Export workspace backup" aria-label="Export workspace backup">↧</button><button class="button button-primary" id="top-new"><span>＋</span> Create a post</button></div>
+      </header>
 
-    <nav class="deck-nav" aria-label="Choose a carousel" id="deck-nav"></nav>
-
-    <section class="studio-grid" aria-label="Carousel preview">
-      <div class="viewer-column">
-        <div class="deck-heading">
-          <div><p class="eyebrow" id="theme-label"></p><h2 id="deck-title"></h2></div>
-          <span class="date-pill" id="post-date"></span>
+      <section class="view is-visible" id="view-overview">
+        <div class="welcome-row"><div><p class="eyebrow">YOUR CREATIVE HOME</p><h1>Good morning,<br><em>let's make something meaningful.</em></h1><p class="welcome-sub">A calm place to plan, write, build and keep track of every post.</p></div><div class="welcome-sigil" aria-hidden="true">✳</div></div>
+        <div class="stats-grid" id="stats-grid"></div>
+        <div class="overview-grid">
+          <section class="surface schedule-surface"><div class="section-heading"><div><p class="eyebrow">WHAT'S COMING UP</p><h2>Next in the queue</h2></div><button class="text-link" data-goto="calendar">Full calendar <span>↗</span></button></div><div id="upcoming-list" class="upcoming-list"></div></section>
+          <section class="surface pulse-surface"><div class="section-heading"><div><p class="eyebrow">THE WORK IN PROGRESS</p><h2>Studio pulse</h2></div><span class="pulse-spark">✳</span></div><div id="pulse-list" class="pulse-list"></div><div class="pulse-note"><span>✦</span> Small, steady steps make the work.</div></section>
         </div>
-        <div class="stage-wrap">
-          <button class="stage-arrow arrow-left" id="prev" aria-label="Previous slide"><span>←</span></button>
-          <figure class="stage" id="stage">
-            <img id="hero-image" alt="">
-            <figcaption class="stage-count" id="stage-count"></figcaption>
-          </figure>
-          <button class="stage-arrow arrow-right" id="next" aria-label="Next slide"><span>→</span></button>
-        </div>
-        <div class="filmstrip" id="filmstrip" aria-label="Slides"></div>
-        <div class="stage-footer"><span><kbd>←</kbd><kbd>→</kbd> navigate</span><span id="visual-style"></span></div>
-      </div>
+        <section class="surface recent-surface"><div class="section-heading"><div><p class="eyebrow">RECENTLY IN THE STUDIO</p><h2>Pick up where you left off</h2></div><button class="text-link" data-goto="posts">All posts <span>↗</span></button></div><div class="recent-grid" id="recent-grid"></div></section>
+      </section>
 
-      <aside class="details-column">
-        <div class="details-card copy-card">
-          <div class="card-topline"><span class="tiny-star">✳</span><span>THE STORY</span><span class="hairline"></span></div>
-          <p class="detail-title" id="slide-heading"></p>
-          <p class="detail-body" id="slide-body"></p>
-          <div class="story-meta"><span class="meta-label">AUDIENCE NEED</span><p id="audience-need"></p></div>
-        </div>
-        <div class="details-card utility-card">
-          <div class="card-topline"><span class="tiny-star">✳</span><span>READY WHEN YOU ARE</span><span class="hairline"></span></div>
-          <div class="actions">
-            <a class="button button-primary" id="download-slide" download><span>↓</span> Download slide</a>
-            <a class="button button-quiet" id="open-vector" target="_blank" rel="noreferrer"><span>◇</span> Open editable SVG</a>
-            <button class="button button-quiet" id="copy-caption"><span>▣</span> Copy caption</button>
+      <section class="view" id="view-posts">
+        <div class="page-heading"><div><p class="eyebrow">THE WHOLE BODY OF WORK</p><h1>All posts</h1><p>Every idea, draft, scheduled post and published story in one place.</p></div><button class="button button-primary" id="posts-new">＋ New carousel</button></div>
+        <div class="filter-row"><div class="filter-pills" id="status-filters"></div><span class="result-count" id="result-count"></span></div>
+        <div class="post-grid" id="post-grid"></div>
+        <div class="empty-state" id="posts-empty" hidden><span>✳</span><h3>No posts match this view.</h3><p>Try another status or create a new carousel.</p><button class="button button-primary" id="empty-new">Create a post</button></div>
+      </section>
+
+      <section class="view" id="view-calendar">
+        <div class="page-heading"><div><p class="eyebrow">THE RHYTHM OF THE WORK</p><h1>Calendar</h1><p>See what's planned, and keep the posting rhythm kind and realistic.</p></div><button class="button button-primary" id="calendar-new">＋ Schedule a post</button></div>
+        <div class="calendar-controls"><button class="icon-button" id="month-prev" aria-label="Previous month">←</button><h2 id="calendar-month"></h2><button class="icon-button" id="month-next" aria-label="Next month">→</button><button class="text-link calendar-today" id="calendar-today">Today</button></div>
+        <div class="calendar-layout"><div class="calendar-weekdays"><span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span><span>SUN</span></div><div class="calendar-grid" id="calendar-grid"></div></div>
+        <div class="surface calendar-agenda"><div class="section-heading"><div><p class="eyebrow">SCHEDULED STORIES</p><h2>On the horizon</h2></div><span class="subtle-label" id="agenda-count"></span></div><div id="agenda-list" class="agenda-list"></div></div>
+      </section>
+
+      <section class="view" id="view-library">
+        <div class="page-heading"><div><p class="eyebrow">THE VISUAL UNIVERSE</p><h1>Asset library</h1><p>Hero artwork, slide exports, editable masters and motion studies.</p></div><button class="button button-quiet" id="library-refresh">↻ Refresh assets</button></div>
+        <div class="library-highlight" id="library-highlight"></div>
+        <div class="library-tabs"><button class="library-tab is-active" data-library="slides">Slides &amp; artwork</button><button class="library-tab" data-library="motion">Motion studies</button></div>
+        <div id="library-grid" class="library-grid"></div>
+      </section>
+
+      <section class="view" id="view-editor">
+        <div class="editor-top"><button class="back-button" id="editor-back">← Back to posts</button><span class="editor-save" id="editor-save"><i></i> Saved locally</span></div>
+        <div class="editor-heading"><div><p class="eyebrow" id="editor-eyebrow">POST WORKSPACE</p><h1 id="editor-title">Edit carousel</h1></div><div class="editor-actions"><button class="button button-quiet" id="duplicate-post">⧉ Duplicate</button><button class="button button-quiet" id="download-markdown">↓ Export Markdown</button><button class="button button-primary" id="editor-done">Done</button></div></div>
+        <div class="editor-layout">
+          <div class="editor-main">
+            <section class="surface post-settings"><div class="section-heading"><div><p class="eyebrow">THE FOUNDATION</p><h2>Post details</h2></div><span class="subtle-label" id="post-id-label"></span></div><div class="settings-grid">
+              <label class="field field-wide"><span>Post title</span><input id="field-title" type="text" maxlength="90"></label>
+              <label class="field"><span>Theme / pillar</span><input id="field-theme" type="text" maxlength="70"></label>
+              <label class="field"><span>Visual direction</span><input id="field-style" type="text" maxlength="90"></label>
+              <label class="field"><span>Audience / need</span><textarea id="field-need" rows="2"></textarea></label>
+              <label class="field"><span>Status</span><select id="field-status"><option>Idea</option><option>Draft</option><option>In production</option><option>Ready</option><option>Scheduled</option><option>Published</option></select></label>
+              <label class="field"><span>Publish date</span><input id="field-date" type="date"></label>
+              <label class="field"><span>Audience question</span><textarea id="field-question" rows="2"></textarea></label>
+              <label class="field field-wide"><span>Caption</span><textarea id="field-caption" rows="5"></textarea><small>Caption stays with this post and is one click away to copy.</small></label>
+              <label class="field field-wide"><span>Hashtags · separate with spaces</span><input id="field-hashtags" type="text"></label>
+            </div></section>
+            <section class="surface slides-surface"><div class="section-heading"><div><p class="eyebrow">THE STORY, FRAME BY FRAME</p><h2>Carousel slides</h2></div><button class="text-link" id="add-slide">＋ Add slide</button></div><div class="slide-editor-layout"><div class="slide-rail" id="slide-rail"></div><div class="slide-fields" id="slide-fields"></div></div></section>
+            <section class="surface checklist-surface"><div class="section-heading"><div><p class="eyebrow">A GENTLE PRODUCTION CHECK</p><h2>Ready-to-publish checklist</h2></div><span id="checklist-progress" class="subtle-label"></span></div><div id="checklist-items" class="checklist-items"></div></section>
           </div>
-          <p class="toast" id="toast" aria-live="polite"></p>
+          <aside class="editor-aside"><section class="surface preview-surface"><div class="section-heading"><div><p class="eyebrow">LIVE PREVIEW</p><h2>Slide <span id="preview-number">01</span></h2></div></div><div class="editor-preview" id="editor-preview"></div><div class="preview-tools"><button class="icon-button" id="preview-prev" aria-label="Previous slide">←</button><button class="icon-button" id="preview-next" aria-label="Next slide">→</button><a class="text-link" id="preview-download" download>Download PNG ↗</a></div></section><section class="surface quick-copy"><div class="section-heading"><div><p class="eyebrow">COPY, READY</p><h2>Quick actions</h2></div></div><button class="copy-action" id="copy-current-slide">▣ Copy this slide's text <span>↗</span></button><button class="copy-action" id="copy-post-caption">▣ Copy caption <span>↗</span></button><button class="copy-action" id="copy-post-alt">▣ Copy alt description <span>↗</span></button><p class="copy-feedback" id="copy-feedback" aria-live="polite"></p></section><section class="surface danger-zone"><p class="eyebrow">WORKSPACE CARE</p><button id="delete-post" class="delete-action">Move post to archive <span>↗</span></button></section></aside>
         </div>
-        <div class="details-card alt-card">
-          <div class="card-topline"><span class="tiny-star">✳</span><span>ACCESSIBILITY</span><span class="hairline"></span></div>
-          <p id="alt-description"></p>
-          <button class="text-button" id="copy-alt">Copy alt description <span>↗</span></button>
-        </div>
-        <div class="animation-card" id="animation-card"></div>
-        <div class="publish-card">
-          <div><span class="meta-label">AUDIENCE QUESTION</span><p id="audience-question"></p></div>
-          <div class="tag-list" id="hashtags"></div>
-        </div>
-      </aside>
-    </section>
-    <footer class="site-footer"><span>MADE FOR A MOMENT OF STILLNESS</span><a href="../README.md">CONTENT & PRODUCTION NOTES ↗</a><span>© THE THRONE OF WISDOM</span></footer>
-  </main>
-  <script src="decks.js"></script>
-  <script src="studio.js"></script>
+      </section>
+      <footer class="app-footer"><span>THE THRONE OF WISDOM · CONTENT STUDIO</span><span>YOUR WORKSPACE SAVES AUTOMATICALLY IN THIS BROWSER</span></footer>
+    </main>
+  </div>
+
+  <dialog id="new-post-dialog" class="new-dialog"><form method="dialog" id="new-post-form"><div class="dialog-top"><div><p class="eyebrow">A FRESH PAGE</p><h2>Start a new carousel</h2></div><button class="dialog-close" value="cancel" aria-label="Close">×</button></div><p class="dialog-copy">Start with the seed of an idea. You can shape every word, slide and detail next.</p><label class="field"><span>Working title</span><input id="new-title" placeholder="e.g. The Space Between Things" required maxlength="90"></label><div class="dialog-row"><label class="field"><span>Theme / pillar</span><input id="new-theme" placeholder="Inner work"></label><label class="field"><span>Target date</span><input id="new-date" type="date"></label></div><label class="field"><span>Audience / need</span><textarea id="new-need" rows="2" placeholder="Who is this for, and what are they carrying?"></textarea></label><div class="dialog-actions"><button class="button button-quiet" value="cancel">Not yet</button><button class="button button-primary" id="create-post" value="default">Create workspace →</button></div></form></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="decks.js"></script><script src="app.js"></script>
 </body>
 </html>

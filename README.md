@@ -29,7 +29,23 @@ All copy in the post files is ready to paste. The shared guide defines the commo
 - `assets/carousels/03-one-word-year/slide-01.png` … `slide-05.png` — 1080 × 1350 PNGs, with editable SVG masters alongside.
 - `assets/carousels/animations/` — `chairs-base.png`, `chairs-loop.gif`, `chairs-loop.mp4`, and matching `nebula-*` files. The approved hero stills are the animation source art; loops use 24 frames at 25 fps, with static handles, and MP4s repeat for 5.76 seconds.
 
-## Rebuild
+## Content Studio — run and reuse
+
+The dashboard is a dependency-light, browser-based tool. From the repository root:
+
+```sh
+npm run studio
+```
+
+Open **http://localhost:4173/studio/**. On the Arena preview, use the live preview opened for this app.
+
+- Create, duplicate, edit, schedule, archive, and track posts with a production checklist.
+- Edit every slide's headline, support line, body, and accessibility description; changes preview live and save automatically in this browser.
+- Copy slide text, captions, alt descriptions, and hashtags. Export any post as Markdown or download a rendered 1080 × 1350 PNG from the editor.
+- Browse the calendar and asset library; download existing PNG/SVG artwork and motion files.
+- Export/import a workspace JSON backup to move your work between browsers or share it. Browser edits stay local until you export them; the starter decks and artwork remain versioned in the repository.
+
+## Rebuild artwork
 
 Requires Python 3, Node.js, and npm. From the repository root:
 
