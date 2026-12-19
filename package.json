@@ -1,0 +1,12 @@
+{
+  "name": "throne-of-wisdom-posting-assets",
+  "private": true,
+  "version": "1.0.0",
+  "description": "SVG-to-PNG renderer for the prepared Instagram carousel artwork",
+  "scripts": {
+    "build:art": "python3 tools/build_carousels.py"
+  },
+  "devDependencies": {
+    "@resvg/resvg-js": "^2.6.2"
+  }
+}
