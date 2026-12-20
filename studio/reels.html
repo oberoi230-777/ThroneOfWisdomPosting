@@ -24,6 +24,8 @@
   .src { font-size:13.5px; color:#b9ab8e; font-style:italic; }
   .meta { font-size:12px; color:#7d8590; letter-spacing:.06em; }
   .meta a { color:#9aa4b0; }
+  .zip { display:inline-block; margin:26px auto 8px; padding:14px 30px; background:#1a1408; color:var(--gold); border:1px solid #5c4a22; border-radius:9px; font-size:15px; letter-spacing:.08em; text-decoration:none; }
+  .zip:hover { background:#241b0c; }
   footer { text-align:center; margin-top:70px; color:#6b727c; font-size:12.5px; letter-spacing:.12em; }
 </style>
 </head>
@@ -35,6 +37,7 @@
   etchings in one luminous hue per reel · teaching text burnt in, with the source Upanishad and
   verse on every reel. Click any reel to play; use the download link for the raw file. Matching
   stills sit beside each video in <em>assets/reels/</em>.</p>
+  <a class="zip" href="../assets/reels-download/upanishad-reels-4k.zip" download>⬇ Download all reels + stills (ZIP · 278 MB)</a>
 </header>
 
 <div class="grid">
@@ -280,5 +283,14 @@
 </div>
 
 <footer>@thethroneofwisdom · The Throne of Wisdom posting pack</footer>
+<script>
+  document.querySelectorAll('.card').forEach(card => {
+    const v = card.querySelector('video'), meta = card.querySelector('.meta');
+    fetch(v.src, {method: 'HEAD'}).then(r => {
+      const mb = (+r.headers.get('Content-Length') / 1048576).toFixed(1);
+      meta.childNodes[0].textContent = mb + ' MB · ';
+    }).catch(() => {});
+  });
+</script>
 </body>
 </html>

@@ -59,7 +59,7 @@ Each `assets/reels/<slug>/` folder contains the finished reel and its sources:
 
 ### On-reel text
 
-The exact text burnt into every reel lives in each copy package under **On-reel text (exact)**: the brand line `THE THRONE OF WISDOM`, the title, three caption lines that state the core of the teaching (so anyone who stops gets the whole point), the **source Upanishad and verse** (e.g. *— Māṇḍūkya Upaniṣad 3–7*), and `@thethroneofwisdom` near the bottom. The builder parses these lines from the markdown, so the render can never drift from the copy. Never reword them.
+The exact text burnt into every reel lives in each copy package under **On-reel text (exact)**: the title, three caption lines that state the core of the teaching (so anyone who stops gets the whole point), the **source Upanishad and verse** (e.g. *— Māṇḍūkya Upaniṣad 3–7*), and `@thethroneofwisdom` near the bottom. The builder parses these lines from the markdown, so the render can never drift from the copy. Never reword them.
 
 ### Particle behaviour
 

@@ -101,7 +101,6 @@ def build_text_layer(copy: dict) -> np.ndarray:
         else:
             d.text(((W - d.textlength(text, font=font)) / 2, y), text, font=font, fill=fill)
 
-    centered("THE THRONE OF WISDOM", 168, ImageFont.truetype(SERIF, 54), tracking=17)
     f_title = ImageFont.truetype(SERIF_BOLD, 132 if len(copy["title"]) <= 22 else 112)
     centered(copy["title"], 300, f_title)
 
