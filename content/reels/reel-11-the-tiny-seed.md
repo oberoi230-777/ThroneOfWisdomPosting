@@ -42,9 +42,21 @@ The banyan-seed passage of the Chāndogya Upaniṣad is a permission slip for sm
 
 Fine black-and-white etching of a cupped hand holding one tiny seed, with a vast faint banyan tree made of stars rising above it, one red ember glowing inside the seed. Text presents the Chandogya Upanishad's teaching that the whole tree lives invisibly inside the seed.
 
+## On-reel text (exact)
+
+**Title:** The Tiny Seed
+
+**Caption line 1:** Break open the smallest seed. Inside: the whole tree, invisible.
+**Caption line 2:** Beginnings look like nothing from the inside.
+**Closing line:** Trust the invisible part. Water it with one small action.
+
+**Particle colour:** gold — one luminous hue only, no mixing.
+
+Burn into the reel exactly as written — static, crisp, warm-white `#F3EBDD`; never reworded.
+
 ## Animation
 
-**Files:** `assets/reels/11-the-tiny-seed/` — `reel-base.png`, `reel-loop.mp4`, `reel-loop.gif`, `reel-cover.jpg`
+**Files:** `assets/reels/11-the-tiny-seed/` — `reel-4k.mp4` + `reel-still.png` (native 2160 × 3840, per the reel spec in the README) and the v1 clean-loop set (`reel-base.png`, `reel-loop.mp4`, `reel-loop.gif`, `reel-cover.jpg`).
 
 **Scene:** cupped hand with a tiny seed; vast ghost tree of stars above; vermilion ember inside the seed.
 

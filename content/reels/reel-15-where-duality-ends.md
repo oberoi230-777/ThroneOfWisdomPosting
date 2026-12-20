@@ -42,9 +42,21 @@ Bṛhadāraṇyaka 2.4.14 is one of the most quoted verses in Vedanta, and it la
 
 Fine black-and-white etching of two mirrored human silhouettes facing each other, their outlines dissolving into one shared starfield where their hands almost touch, one red ember at the merging point. Text asks the Upanishad's question: "who sees whom?"
 
+## On-reel text (exact)
+
+**Title:** Where Duality Ends
+
+**Caption line 1:** Where there is duality, one sees another.
+**Caption line 2:** Where all becomes the Self — who sees whom?
+**Closing line:** Separation is real at the skin. It is not the last word.
+
+**Particle colour:** purple — one luminous hue only, no mixing.
+
+Burn into the reel exactly as written — static, crisp, warm-white `#F3EBDD`; never reworded.
+
 ## Animation
 
-**Files:** `assets/reels/15-where-duality-ends/` — `reel-base.png`, `reel-loop.mp4`, `reel-loop.gif`, `reel-cover.jpg`
+**Files:** `assets/reels/15-where-duality-ends/` — `reel-4k.mp4` + `reel-still.png` (native 2160 × 3840, per the reel spec in the README) and the v1 clean-loop set (`reel-base.png`, `reel-loop.mp4`, `reel-loop.gif`, `reel-cover.jpg`).
 
 **Scene:** two facing silhouettes dissolving into a shared starfield; vermilion ember where they merge.
 

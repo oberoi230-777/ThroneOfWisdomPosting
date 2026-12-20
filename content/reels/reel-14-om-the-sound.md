@@ -42,9 +42,21 @@ Of all the mantras, Om is the one that needs no translation — not because it i
 
 Fine black-and-white etching of an ancient stone temple bell with concentric rings of stippled sound waves expanding into stars, one red ember where the bell is struck. Text presents the Mandukya Upanishad's teaching that the syllable Om is all this.
 
+## On-reel text (exact)
+
+**Title:** The Sound of Everything
+
+**Caption line 1:** “OM. This syllable is all this.”
+**Caption line 2:** Three movements — waking, dreaming, sleep — and a silence after.
+**Closing line:** What remains when the sound ends is the door.
+
+**Particle colour:** gold — one luminous hue only, no mixing.
+
+Burn into the reel exactly as written — static, crisp, warm-white `#F3EBDD`; never reworded.
+
 ## Animation
 
-**Files:** `assets/reels/14-om-the-sound/` — `reel-base.png`, `reel-loop.mp4`, `reel-loop.gif`, `reel-cover.jpg`
+**Files:** `assets/reels/14-om-the-sound/` — `reel-4k.mp4` + `reel-still.png` (native 2160 × 3840, per the reel spec in the README) and the v1 clean-loop set (`reel-base.png`, `reel-loop.mp4`, `reel-loop.gif`, `reel-cover.jpg`).
 
 **Scene:** hanging stone bell; concentric sound rings dissolving into stars; vermilion ember at the strike point.
 

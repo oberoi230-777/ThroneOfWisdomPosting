@@ -42,9 +42,21 @@ The Dahara Vidya — the teaching of the small space within the heart — is one
 
 Fine black-and-white etching of an ornate keyhole-shaped opening in a dark wall, filled with stars and a small crescent moon, one red ember at the centre. Text introduces the Chandogya Upanishad's "space within the heart" that holds the whole universe.
 
+## On-reel text (exact)
+
+**Title:** The Space Within
+
+**Caption line 1:** A space within the heart, small as a grain of rice.
+**Caption line 2:** Inside it, the whole universe rests.
+**Closing line:** You are not small. You are the room the sky lives in.
+
+**Particle colour:** purple — one luminous hue only, no mixing.
+
+Burn into the reel exactly as written — static, crisp, warm-white `#F3EBDD`; never reworded.
+
 ## Animation
 
-**Files:** `assets/reels/08-space-within/` — `reel-base.png`, `reel-loop.mp4`, `reel-loop.gif`, `reel-cover.jpg`
+**Files:** `assets/reels/08-space-within/` — `reel-4k.mp4` + `reel-still.png` (native 2160 × 3840, per the reel spec in the README) and the v1 clean-loop set (`reel-base.png`, `reel-loop.mp4`, `reel-loop.gif`, `reel-cover.jpg`).
 
 **Scene:** carved keyhole opening filled with stars; crescent moon inside; vermilion ember at the starfield's centre.
 

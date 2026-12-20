@@ -42,9 +42,21 @@ We talk about rest as if it only belongs to the body. The Mandukya Upanishad, on
 
 Fine black-and-white etching of a still night lake mirroring stars, with three faint ripple rings, a crescent moon, and one motionless star at their centre. A tiny red ember glows in the reflection. Text introduces the Mandukya Upanishad's "fourth" state — the awareness that never sleeps.
 
+## On-reel text (exact)
+
+**Title:** The Fourth State
+
+**Caption line 1:** Waking, dreaming, deep sleep — and a fourth that never sleeps.
+**Caption line 2:** It doesn't come and go, so it cannot be lost.
+**Closing line:** You were never the weather. You are the sky.
+
+**Particle colour:** purple — one luminous hue only, no mixing.
+
+Burn into the reel exactly as written — static, crisp, warm-white `#F3EBDD`; never reworded.
+
 ## Animation
 
-**Files:** `assets/reels/01-the-fourth-state/` — `reel-base.png`, `reel-loop.mp4`, `reel-loop.gif`, `reel-cover.jpg`
+**Files:** `assets/reels/01-the-fourth-state/` — `reel-4k.mp4` + `reel-still.png` (native 2160 × 3840, per the reel spec in the README) and the v1 clean-loop set (`reel-base.png`, `reel-loop.mp4`, `reel-loop.gif`, `reel-cover.jpg`).
 
 **Scene:** still lake mirroring stars; three faint ripple rings; crescent moon; one motionless star at the ring centre.
 

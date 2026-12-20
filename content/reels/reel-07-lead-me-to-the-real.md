@@ -42,9 +42,21 @@ The prayer was never about certainty. It was about direction. Save this for a no
 
 Fine black-and-white etching of a tiny rowboat with one standing figure crossing dark water toward a thin bright horizon, a red ember glowing as the boat's lantern. Text presents the ancient prayer: "From the unreal lead me to the real."
 
+## On-reel text (exact)
+
+**Title:** Lead Me to the Real
+
+**Caption line 1:** From the unreal, lead me to the real. From darkness, to light.
+**Caption line 2:** The prayer never claims arrival — only direction.
+**Closing line:** Ask only for the next true step.
+
+**Particle colour:** gold — one luminous hue only, no mixing.
+
+Burn into the reel exactly as written — static, crisp, warm-white `#F3EBDD`; never reworded.
+
 ## Animation
 
-**Files:** `assets/reels/07-lead-me-to-the-real/` — `reel-base.png`, `reel-loop.mp4`, `reel-loop.gif`, `reel-cover.jpg`
+**Files:** `assets/reels/07-lead-me-to-the-real/` — `reel-4k.mp4` + `reel-still.png` (native 2160 × 3840, per the reel spec in the README) and the v1 clean-loop set (`reel-base.png`, `reel-loop.mp4`, `reel-loop.gif`, `reel-cover.jpg`).
 
 **Scene:** small boat crossing black water toward a narrow bright horizon; vermilion lantern ember.
 

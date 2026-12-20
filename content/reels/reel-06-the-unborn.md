@@ -42,9 +42,21 @@ The Kaṭha Upaniṣad puts its deepest teaching in the strangest setting: a boy
 
 Fine black-and-white etching of a small ancient oil lamp with a steady flame and a thin stream of rising sparks, one red ember at the flame's heart. Text quotes the Katha Upanishad: "The Self is not born, nor does it die."
 
+## On-reel text (exact)
+
+**Title:** The Unborn
+
+**Caption line 1:** “The Self is not born, nor does it die.”
+**Caption line 2:** Everything you can point to changes — and something watches it change.
+**Closing line:** What loss cannot reach in you is not going anywhere.
+
+**Particle colour:** gold — one luminous hue only, no mixing.
+
+Burn into the reel exactly as written — static, crisp, warm-white `#F3EBDD`; never reworded.
+
 ## Animation
 
-**Files:** `assets/reels/06-the-unborn/` — `reel-base.png`, `reel-loop.mp4`, `reel-loop.gif`, `reel-cover.jpg`
+**Files:** `assets/reels/06-the-unborn/` — `reel-4k.mp4` + `reel-still.png` (native 2160 × 3840, per the reel spec in the README) and the v1 clean-loop set (`reel-base.png`, `reel-loop.mp4`, `reel-loop.gif`, `reel-cover.jpg`).
 
 **Scene:** oil lamp with steady flame; rising sparks; vermilion ember at the flame's heart.
 

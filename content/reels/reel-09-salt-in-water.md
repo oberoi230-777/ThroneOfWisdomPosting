@@ -42,9 +42,21 @@ The salt-and-water teaching of the Chāndogya Upaniṣad is philosophy you can d
 
 Fine black-and-white etching of a stone bowl of still water with salt crystals dissolving at the rim into rising tiny stars, one red ember reflected at the centre. Text presents the Chandogya Upanishad's salt-in-water teaching on knowing the invisible Self.
 
+## On-reel text (exact)
+
+**Title:** The Salt in the Water
+
+**Caption line 1:** Dissolve salt in water. Find it as a thing — you cannot.
+**Caption line 2:** Taste the water: unmistakable. The Self is like this.
+**Closing line:** Some things are found by looking. This one, by tasting.
+
+**Particle colour:** purple — one luminous hue only, no mixing.
+
+Burn into the reel exactly as written — static, crisp, warm-white `#F3EBDD`; never reworded.
+
 ## Animation
 
-**Files:** `assets/reels/09-salt-in-water/` — `reel-base.png`, `reel-loop.mp4`, `reel-loop.gif`, `reel-cover.jpg`
+**Files:** `assets/reels/09-salt-in-water/` — `reel-4k.mp4` + `reel-still.png` (native 2160 × 3840, per the reel spec in the README) and the v1 clean-loop set (`reel-base.png`, `reel-loop.mp4`, `reel-loop.gif`, `reel-cover.jpg`).
 
 **Scene:** stone bowl of water; dissolving crystals becoming rising stars; vermilion ember reflected at centre.
 

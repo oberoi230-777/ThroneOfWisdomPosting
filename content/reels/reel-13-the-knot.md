@@ -42,9 +42,21 @@ The heart-knot — the granthi of the Upanishads — is one of psychology's olde
 
 Fine black-and-white etching of a knotted rope of fine fibres hanging in darkness with one strand loosening, sparks along the fibres, one red ember at the knot's centre. Text presents the Upanishadic image of the knot of the heart being cut.
 
+## On-reel text (exact)
+
+**Title:** The Knot of the Heart
+
+**Caption line 1:** A knot is not the rope. It is the rope, tied against itself.
+**Caption line 2:** Doubt is not a wall. It loosens from one honest thread.
+**Closing line:** You are not looking for a new self. Only the thread.
+
+**Particle colour:** purple — one luminous hue only, no mixing.
+
+Burn into the reel exactly as written — static, crisp, warm-white `#F3EBDD`; never reworded.
+
 ## Animation
 
-**Files:** `assets/reels/13-the-knot/` — `reel-base.png`, `reel-loop.mp4`, `reel-loop.gif`, `reel-cover.jpg`
+**Files:** `assets/reels/13-the-knot/` — `reel-4k.mp4` + `reel-still.png` (native 2160 × 3840, per the reel spec in the README) and the v1 clean-loop set (`reel-base.png`, `reel-loop.mp4`, `reel-loop.gif`, `reel-cover.jpg`).
 
 **Scene:** knotted rope of engraved fibres; one loosening strand; vermilion ember at the knot's centre.
 

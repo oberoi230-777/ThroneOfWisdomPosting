@@ -42,9 +42,21 @@ The Muṇḍaka Upaniṣad's final image is one of the most quoted in Indian phi
 
 Fine black-and-white etching of several winding rivers flowing down dark slopes and merging into a calm starry sea, one red ember where the rivers join. Text presents the Mundaka Upanishad's image of rivers losing name and form in the sea.
 
+## On-reel text (exact)
+
+**Title:** Rivers into the Sea
+
+**Caption line 1:** As rivers flow into the sea, they lose name and form.
+**Caption line 2:** What is not lost is the water.
+**Closing line:** Your labels were a stretch of river. The sea is still ahead.
+
+**Particle colour:** purple — one luminous hue only, no mixing.
+
+Burn into the reel exactly as written — static, crisp, warm-white `#F3EBDD`; never reworded.
+
 ## Animation
 
-**Files:** `assets/reels/17-rivers-into-the-sea/` — `reel-base.png`, `reel-loop.mp4`, `reel-loop.gif`, `reel-cover.jpg`
+**Files:** `assets/reels/17-rivers-into-the-sea/` — `reel-4k.mp4` + `reel-still.png` (native 2160 × 3840, per the reel spec in the README) and the v1 clean-loop set (`reel-base.png`, `reel-loop.mp4`, `reel-loop.gif`, `reel-cover.jpg`).
 
 **Scene:** winding rivers merging into a calm sea beneath a starry horizon; vermilion ember at the confluence.
 

@@ -42,9 +42,21 @@ When a mood is loud, it starts writing your biography. "I'm the anxious one. I'm
 
 Fine black-and-white etching of an empty antique standing mirror whose glass shows only a field of tiny stars, with one small red ember where a reflection would be. Text introduces neti neti — "not this, not this" — the practice of setting down false identities.
 
+## On-reel text (exact)
+
+**Title:** Neti Neti
+
+**Caption line 1:** Not the mood. Not the role. Not the old story.
+**Caption line 2:** Neti, neti — you are not what moves through you.
+**Closing line:** Whatever remains when the naming pauses is you.
+
+**Particle colour:** purple — one luminous hue only, no mixing.
+
+Burn into the reel exactly as written — static, crisp, warm-white `#F3EBDD`; never reworded.
+
 ## Animation
 
-**Files:** `assets/reels/02-neti-neti/` — `reel-base.png`, `reel-loop.mp4`, `reel-loop.gif`, `reel-cover.jpg`
+**Files:** `assets/reels/02-neti-neti/` — `reel-4k.mp4` + `reel-still.png` (native 2160 × 3840, per the reel spec in the README) and the v1 clean-loop set (`reel-base.png`, `reel-loop.mp4`, `reel-loop.gif`, `reel-cover.jpg`).
 
 **Scene:** ornate empty mirror; starfield in the glass; one vermilion ember at the reflected heart.
 

@@ -46,19 +46,32 @@ Every reel is a 24-frame seamless fine-etch particle loop (MP4 + GIF) with a ful
 - [Shared production guide](content/production-guide.md)
 - [Open the interactive Carousel Studio](studio/index.html)
 - Generated carousel graphics: `assets/carousels/`
-- Generated reel packages: `assets/reels/<slug>/` — `reel-base.png`, `reel-loop.mp4`, `reel-loop.gif`, `reel-cover.jpg`
+- Generated reel packages: `assets/reels/<slug>/` — `reel-4k.mp4`, `reel-still.png` (finished 4K reels) + `reel-base.png`, `reel-loop.mp4`, `reel-loop.gif`, `reel-cover.jpg` (v1 clean-loop set)
 - Reel hero art sources and art prompts: `assets/reel-art/` + the "Art prompt (as used)" note in each reel file
 
 ## Reel deliverables
 
-Each `assets/reels/<slug>/` folder contains:
+Each `assets/reels/<slug>/` folder contains the finished reel and its sources:
 
-- `reel-loop.mp4` — 720 × 1280 (9:16), 25 fps, a seamless 24-frame / 0.96-second base loop repeated for 5.76 seconds. Clean particle animation, no text burned in — drop it under your own voiceover/typography in the editor.
-- `reel-loop.gif` — 400 × 711 preview loop of the same animation.
-- `reel-base.png` — 720 × 1280 clean still (the particle blueprint, `@thethroneofwisdom` footer only).
-- `reel-cover.jpg` — 1080 × 1920 text cover: hook headline, Upanishad reference line, brand line, `@thethroneofwisdom`, `REEL nn / 20`.
+- **`reel-4k.mp4` — the finished Instagram reel: 2160 × 3840 (9:16) portrait 4K, H.264, 25 fps, 7.68 s silent seamless loop (192 frames = 4 × 48), rendered natively at full resolution.** Living fine-particle etching in one luminous hue per reel (gold or purple — never mixed), with the teaching text burnt in, static and crisp.
+- `reel-still.png` — matching 2160 × 3840 still from the reel, same text.
+- `reel-base.png`, `reel-loop.mp4`, `reel-loop.gif`, `reel-cover.jpg` — the v1 clean 720 × 1280 set: text-free particle background, preview GIF, and 1080 × 1920 cover — useful for re-editing under your own voiceover.
 
-The copy packages give everything needed to publish: hook (first 3 seconds), a 45–60 second voiceover script, on-screen text beats, closing line + save CTA, caption, audience question, six hashtags, and per-reel accessibility descriptions. Verse renderings are labelled "rendered" — check them against your preferred translation before quoting on screen.
+### On-reel text
+
+The exact text burnt into every reel lives in each copy package under **On-reel text (exact)**: the brand line `THE THRONE OF WISDOM`, the title, three caption lines that state the core of the teaching (so anyone who stops gets the whole point), and `@thethroneofwisdom` near the bottom. The builder parses these lines from the markdown, so the render can never drift from the copy. Never reword them.
+
+### Particle behaviour
+
+Every particle moves — nothing static, no flicker-only motion:
+- **contours & fine details** — the brightest marks, small controlled dancing paths near their place (6–12 px at 4K), keeping faces, hands and silhouettes clear;
+- **interior marks** — flowing, wavy paths along the form of the subject (16–36 px);
+- **emitted particles** — leave the subject, travel 40–150 px outward on curved paths and fade into black;
+- **negative-space accents** — a few dim, widely spaced slow drifters.
+
+Marks are short, slightly curved organic flecks — varied in length, brightness, direction and spacing; dense areas are thinned so generous black gaps stay open (no solid masses, fog or glitter clouds). The 48-frame base loop repeats 4 × for a seamless join, with independently phased lifetimes (12/24/48 frames).
+
+The copy packages give everything needed to publish: hook (first 3 seconds), a 45–60 second voiceover script, on-reel text beats, closing line + save CTA, caption, audience question, six hashtags, and per-reel accessibility descriptions. Verse renderings are labelled "rendered" — check them against your preferred translation before quoting on screen.
 
 ## Rebuild
 
@@ -69,11 +82,12 @@ python3 -m venv .venv
 . .venv/bin/activate
 pip install -r requirements.txt
 npm ci
-npm run build:art     # carousel slides + the two carousel loops
-npm run build:reels   # all 20 reel packages
+npm run build:art      # carousel slides + the two carousel loops
+npm run build:reels    # v1 clean 720x1280 loop set
+npm run build:reels4k  # finished 4K reels + stills (parses on-reel text from content/reels/)
 ```
 
-`python tools/build_reels.py --only 11-20` rebuilds a subset — useful when a hero artwork is regenerated (`assets/reel-art/<slug>.png` is picked up automatically; without it the builder draws a procedural fine-etch motif so every reel is always complete).
+`python tools/build_reels4k.py --only 11-20` rebuilds a subset — useful when a hero artwork is regenerated (`assets/reel-art/<slug>.png` is picked up automatically; without it the builder draws a procedural fine-etch motif so every reel is always complete).
 
 ## Production notes
 

@@ -42,9 +42,21 @@ The Īśā Upaniṣad's image of the golden lid is one of the most psychological
 
 Fine black-and-white etching of a serene carved stone face with closed eyes and a thin hammered veil slightly lifted away, starlight beneath the veil's edge and one red ember under it. Text presents the Isha Upanishad's prayer to lift the golden lid from the face of truth.
 
+## On-reel text (exact)
+
+**Title:** The Golden Lid
+
+**Caption line 1:** The face of truth is covered by a golden lid.
+**Caption line 2:** The covering is not ugly. It is shiny.
+**Closing line:** Lift it one inch. Truth likes witnesses.
+
+**Particle colour:** gold — one luminous hue only, no mixing.
+
+Burn into the reel exactly as written — static, crisp, warm-white `#F3EBDD`; never reworded.
+
 ## Animation
 
-**Files:** `assets/reels/19-the-golden-lid/` — `reel-base.png`, `reel-loop.mp4`, `reel-loop.gif`, `reel-cover.jpg`
+**Files:** `assets/reels/19-the-golden-lid/` — `reel-4k.mp4` + `reel-still.png` (native 2160 × 3840, per the reel spec in the README) and the v1 clean-loop set (`reel-base.png`, `reel-loop.mp4`, `reel-loop.gif`, `reel-cover.jpg`).
 
 **Scene:** carved face beneath a lifting veil; starlight at the veil's edge; vermilion ember beneath.
 

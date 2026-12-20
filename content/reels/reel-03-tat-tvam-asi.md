@@ -42,9 +42,21 @@ Save this for the next face you meet.
 
 Fine black-and-white etching of a single droplet suspended above a dark stippled ocean, faint rings spreading beneath it, a tiny starfield inside the droplet and one red ember at its heart. Text introduces tat tvam asi — "you are that" — from the Chandogya Upanishad.
 
+## On-reel text (exact)
+
+**Title:** Tat Tvam Asi
+
+**Caption line 1:** One subtle essence. All of this. All of us.
+**Caption line 2:** Tat tvam asi — you are that.
+**Closing line:** The same essence. A different costume.
+
+**Particle colour:** gold — one luminous hue only, no mixing.
+
+Burn into the reel exactly as written — static, crisp, warm-white `#F3EBDD`; never reworded.
+
 ## Animation
 
-**Files:** `assets/reels/03-tat-tvam-asi/` — `reel-base.png`, `reel-loop.mp4`, `reel-loop.gif`, `reel-cover.jpg`
+**Files:** `assets/reels/03-tat-tvam-asi/` — `reel-4k.mp4` + `reel-still.png` (native 2160 × 3840, per the reel spec in the README) and the v1 clean-loop set (`reel-base.png`, `reel-loop.mp4`, `reel-loop.gif`, `reel-cover.jpg`).
 
 **Scene:** suspended droplet with inner starfield above stippled waves; spreading rings; vermilion ember inside the drop.
 

@@ -42,9 +42,21 @@ Pūrṇamadaḥ — "that is whole, this is whole" — is the invocation with wh
 
 Fine black-and-white etching of a vast full moon perfectly mirrored in still dark water below, forming a complete circle of light among the stars, one red ember at the centre of the circle. Text presents the Upanishadic invocation: "That is whole; this is whole."
 
+## On-reel text (exact)
+
+**Title:** The Whole
+
+**Caption line 1:** That is whole. This is whole.
+**Caption line 2:** Take wholeness from wholeness — wholeness remains.
+**Closing line:** You cannot subtract yourself from what is whole.
+
+**Particle colour:** gold — one luminous hue only, no mixing.
+
+Burn into the reel exactly as written — static, crisp, warm-white `#F3EBDD`; never reworded.
+
 ## Animation
 
-**Files:** `assets/reels/20-the-whole/` — `reel-base.png`, `reel-loop.mp4`, `reel-loop.gif`, `reel-cover.jpg`
+**Files:** `assets/reels/20-the-whole/` — `reel-4k.mp4` + `reel-still.png` (native 2160 × 3840, per the reel spec in the README) and the v1 clean-loop set (`reel-base.png`, `reel-loop.mp4`, `reel-loop.gif`, `reel-cover.jpg`).
 
 **Scene:** full moon and its complete reflection forming one circle; vermilion ember at the circle's centre.
 

@@ -42,9 +42,21 @@ The Kaṭha Upaniṣad's chariot is disarmingly kind: the horses are not villain
 
 Fine black-and-white etching of an ornate ancient chariot wheel with trailing reins, faint horse silhouettes in distant mist, and one red ember at the wheel's hub. Text presents the Katha Upanishad's chariot teaching on self-mastery.
 
+## On-reel text (exact)
+
+**Title:** The Chariot
+
+**Caption line 1:** Body: chariot. Senses: horses. Mind: reins. Intellect: charioteer.
+**Caption line 2:** Most suffering is horses driving with the passenger asleep.
+**Closing line:** Today, hold one rein. That is enough to change the road.
+
+**Particle colour:** gold — one luminous hue only, no mixing.
+
+Burn into the reel exactly as written — static, crisp, warm-white `#F3EBDD`; never reworded.
+
 ## Animation
 
-**Files:** `assets/reels/05-the-chariot/` — `reel-base.png`, `reel-loop.mp4`, `reel-loop.gif`, `reel-cover.jpg`
+**Files:** `assets/reels/05-the-chariot/` — `reel-4k.mp4` + `reel-still.png` (native 2160 × 3840, per the reel spec in the README) and the v1 clean-loop set (`reel-base.png`, `reel-loop.mp4`, `reel-loop.gif`, `reel-cover.jpg`).
 
 **Scene:** carved chariot wheel and reins on dark ground; faint horses in mist; vermilion ember at the hub.
 

@@ -42,9 +42,21 @@ Every life contains a third-boon question — the one beneath the résumé and t
 
 Fine black-and-white etching of a small child standing before a great dark carved palace door at night, one oil lamp burning beside it, one red ember in the lamp flame. Text tells of Nachiketas, the boy who asked Death the one true question.
 
+## On-reel text (exact)
+
+**Title:** The Boy Who Asked Death
+
+**Caption line 1:** A boy walked into Death's house and refused every gift.
+**Caption line 2:** Comfort is not the same as answers.
+**Closing line:** Ask your third boon — the question beneath the résumé.
+
+**Particle colour:** purple — one luminous hue only, no mixing.
+
+Burn into the reel exactly as written — static, crisp, warm-white `#F3EBDD`; never reworded.
+
 ## Animation
 
-**Files:** `assets/reels/16-the-boy-who-asked-death/` — `reel-base.png`, `reel-loop.mp4`, `reel-loop.gif`, `reel-cover.jpg`
+**Files:** `assets/reels/16-the-boy-who-asked-death/` — `reel-4k.mp4` + `reel-still.png` (native 2160 × 3840, per the reel spec in the README) and the v1 clean-loop set (`reel-base.png`, `reel-loop.mp4`, `reel-loop.gif`, `reel-cover.jpg`).
 
 **Scene:** small figure before a great carved door; single oil lamp; vermilion ember in the flame.
 

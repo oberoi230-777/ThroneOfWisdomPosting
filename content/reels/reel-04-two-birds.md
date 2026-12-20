@@ -42,9 +42,21 @@ Some days deliver sweet fruit. Some days deliver bitter fruit. The Mundaka Upani
 
 Fine black-and-white etching of two birds on one bare branch: the lower bird pecking a small berry, the upper bird sitting still and watching, with one red ember on the berry. Text introduces the Mundaka Upanishad's image of two birds — one tasting life, one witnessing it.
 
+## On-reel text (exact)
+
+**Title:** The Two Birds
+
+**Caption line 1:** Two birds on one tree: one tastes the fruit, one watches.
+**Caption line 2:** The witness never gets lost in the tasting.
+**Closing line:** The part of you that noticed is already free.
+
+**Particle colour:** gold — one luminous hue only, no mixing.
+
+Burn into the reel exactly as written — static, crisp, warm-white `#F3EBDD`; never reworded.
+
 ## Animation
 
-**Files:** `assets/reels/04-two-birds/` — `reel-base.png`, `reel-loop.mp4`, `reel-loop.gif`, `reel-cover.jpg`
+**Files:** `assets/reels/04-two-birds/` — `reel-4k.mp4` + `reel-still.png` (native 2160 × 3840, per the reel spec in the README) and the v1 clean-loop set (`reel-base.png`, `reel-loop.mp4`, `reel-loop.gif`, `reel-cover.jpg`).
 
 **Scene:** two etched birds on one branch; lower bird at a berry; upper bird watching; vermilion ember on the berry.
 

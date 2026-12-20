@@ -42,9 +42,21 @@ In the Bṛhadāraṇyaka and Muṇḍaka Upaniṣads, the world is not a factor
 
 Fine black-and-white etching of an intricate dew-covered spiderweb between dark branches, dew drops like tiny stars, one small spider at the centre and one red ember there. Text presents the Upanishadic image of the universe as a spider's web woven from one source.
 
+## On-reel text (exact)
+
+**Title:** The Spider's Web
+
+**Caption line 1:** As a spider sends forth its web, so the universe grows from the One.
+**Caption line 2:** Not a machine from outside — a web thrown from within.
+**Closing line:** Even tangled webs are made of single threads.
+
+**Particle colour:** purple — one luminous hue only, no mixing.
+
+Burn into the reel exactly as written — static, crisp, warm-white `#F3EBDD`; never reworded.
+
 ## Animation
 
-**Files:** `assets/reels/18-the-spiders-web/` — `reel-base.png`, `reel-loop.mp4`, `reel-loop.gif`, `reel-cover.jpg`
+**Files:** `assets/reels/18-the-spiders-web/` — `reel-4k.mp4` + `reel-still.png` (native 2160 × 3840, per the reel spec in the README) and the v1 clean-loop set (`reel-base.png`, `reel-loop.mp4`, `reel-loop.gif`, `reel-cover.jpg`).
 
 **Scene:** dew-stippled spiderweb between branches; tiny spider at centre; vermilion ember at the hub.
 

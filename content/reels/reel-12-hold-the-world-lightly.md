@@ -42,9 +42,21 @@ Notice how much more of the world fits in an open hand. Save this for the next t
 
 Fine black-and-white etching of two open hands releasing drifting leaves and petals into a night wind, the leaves dissolving into stars, one red ember among them. Text presents the Isha Upanishad's instruction to "enjoy through renunciation."
 
+## On-reel text (exact)
+
+**Title:** Hold the World Lightly
+
+**Caption line 1:** The whole world is pervaded. Enjoy through renunciation.
+**Caption line 2:** Hold things like water, not like a fist.
+**Closing line:** Notice how much more of the world fits in an open hand.
+
+**Particle colour:** purple — one luminous hue only, no mixing.
+
+Burn into the reel exactly as written — static, crisp, warm-white `#F3EBDD`; never reworded.
+
 ## Animation
 
-**Files:** `assets/reels/12-hold-the-world-lightly/` — `reel-base.png`, `reel-loop.mp4`, `reel-loop.gif`, `reel-cover.jpg`
+**Files:** `assets/reels/12-hold-the-world-lightly/` — `reel-4k.mp4` + `reel-still.png` (native 2160 × 3840, per the reel spec in the README) and the v1 clean-loop set (`reel-base.png`, `reel-loop.mp4`, `reel-loop.gif`, `reel-cover.jpg`).
 
 **Scene:** open hands releasing leaves and petals into wind; leaves becoming stars; vermilion ember among them.
 

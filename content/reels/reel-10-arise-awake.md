@@ -42,9 +42,21 @@ Save this for a morning you catch yourself sleepwalking.
 
 Fine black-and-white etching of a small figure standing on a mountain ridge facing a dark horizon with the first glow of dawn, one red ember like a distant first sun. Text presents the Katha Upanishad's call: "Arise, awake."
 
+## On-reel text (exact)
+
+**Title:** Arise, Awake
+
+**Caption line 1:** Arise. Awake. And learn from the wise.
+**Caption line 2:** The day is not a rehearsal.
+**Closing line:** Stop sleeping through the life that is already yours.
+
+**Particle colour:** gold — one luminous hue only, no mixing.
+
+Burn into the reel exactly as written — static, crisp, warm-white `#F3EBDD`; never reworded.
+
 ## Animation
 
-**Files:** `assets/reels/10-arise-awake/` — `reel-base.png`, `reel-loop.mp4`, `reel-loop.gif`, `reel-cover.jpg`
+**Files:** `assets/reels/10-arise-awake/` — `reel-4k.mp4` + `reel-still.png` (native 2160 × 3840, per the reel spec in the README) and the v1 clean-loop set (`reel-base.png`, `reel-loop.mp4`, `reel-loop.gif`, `reel-cover.jpg`).
 
 **Scene:** lone figure on a ridge; first narrow dawn glow at the horizon; vermilion ember like a first sun.
 
