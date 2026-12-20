@@ -49,6 +49,7 @@ Fine black-and-white etching of two open hands releasing drifting leaves and pet
 **Caption line 1:** The whole world is pervaded. Enjoy through renunciation.
 **Caption line 2:** Hold things like water, not like a fist.
 **Closing line:** Notice how much more of the world fits in an open hand.
+**Source:** — Īśā Upaniṣad 1
 
 **Particle colour:** purple — one luminous hue only, no mixing.
 

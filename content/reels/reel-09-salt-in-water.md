@@ -49,6 +49,7 @@ Fine black-and-white etching of a stone bowl of still water with salt crystals d
 **Caption line 1:** Dissolve salt in water. Find it as a thing — you cannot.
 **Caption line 2:** Taste the water: unmistakable. The Self is like this.
 **Closing line:** Some things are found by looking. This one, by tasting.
+**Source:** — Chāndogya Upaniṣad 6.13
 
 **Particle colour:** purple — one luminous hue only, no mixing.
 

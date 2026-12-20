@@ -49,6 +49,7 @@ Fine black-and-white etching of several winding rivers flowing down dark slopes 
 **Caption line 1:** As rivers flow into the sea, they lose name and form.
 **Caption line 2:** What is not lost is the water.
 **Closing line:** Your labels were a stretch of river. The sea is still ahead.
+**Source:** — Muṇḍaka Upaniṣad 3.2.8
 
 **Particle colour:** purple — one luminous hue only, no mixing.
 

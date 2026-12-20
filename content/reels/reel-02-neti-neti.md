@@ -49,6 +49,7 @@ Fine black-and-white etching of an empty antique standing mirror whose glass sho
 **Caption line 1:** Not the mood. Not the role. Not the old story.
 **Caption line 2:** Neti, neti — you are not what moves through you.
 **Closing line:** Whatever remains when the naming pauses is you.
+**Source:** — Bṛhadāraṇyaka Upaniṣad 2.3.6
 
 **Particle colour:** purple — one luminous hue only, no mixing.
 

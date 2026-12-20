@@ -49,6 +49,7 @@ Fine black-and-white etching of a single droplet suspended above a dark stippled
 **Caption line 1:** One subtle essence. All of this. All of us.
 **Caption line 2:** Tat tvam asi — you are that.
 **Closing line:** The same essence. A different costume.
+**Source:** — Chāndogya Upaniṣad 6.8.7
 
 **Particle colour:** gold — one luminous hue only, no mixing.
 

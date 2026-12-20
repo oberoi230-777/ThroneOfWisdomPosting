@@ -49,6 +49,7 @@ Fine black-and-white etching of two birds on one bare branch: the lower bird pec
 **Caption line 1:** Two birds on one tree: one tastes the fruit, one watches.
 **Caption line 2:** The witness never gets lost in the tasting.
 **Closing line:** The part of you that noticed is already free.
+**Source:** — Muṇḍaka Upaniṣad 3.1.1–2
 
 **Particle colour:** gold — one luminous hue only, no mixing.
 

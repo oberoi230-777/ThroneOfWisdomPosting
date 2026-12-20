@@ -49,6 +49,7 @@ Fine black-and-white etching of a vast full moon perfectly mirrored in still dar
 **Caption line 1:** That is whole. This is whole.
 **Caption line 2:** Take wholeness from wholeness — wholeness remains.
 **Closing line:** You cannot subtract yourself from what is whole.
+**Source:** — Īśā Upaniṣad · Pūrṇamadaḥ invocation
 
 **Particle colour:** gold — one luminous hue only, no mixing.
 

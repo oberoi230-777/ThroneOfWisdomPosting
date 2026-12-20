@@ -49,6 +49,7 @@ Fine black-and-white etching of a small figure standing on a mountain ridge faci
 **Caption line 1:** Arise. Awake. And learn from the wise.
 **Caption line 2:** The day is not a rehearsal.
 **Closing line:** Stop sleeping through the life that is already yours.
+**Source:** — Kaṭha Upaniṣad 1.3.14
 
 **Particle colour:** gold — one luminous hue only, no mixing.
 

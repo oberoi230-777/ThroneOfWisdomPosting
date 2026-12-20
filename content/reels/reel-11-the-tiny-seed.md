@@ -49,6 +49,7 @@ Fine black-and-white etching of a cupped hand holding one tiny seed, with a vast
 **Caption line 1:** Break open the smallest seed. Inside: the whole tree, invisible.
 **Caption line 2:** Beginnings look like nothing from the inside.
 **Closing line:** Trust the invisible part. Water it with one small action.
+**Source:** — Chāndogya Upaniṣad 6.12
 
 **Particle colour:** gold — one luminous hue only, no mixing.
 

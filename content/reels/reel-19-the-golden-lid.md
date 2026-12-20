@@ -49,6 +49,7 @@ Fine black-and-white etching of a serene carved stone face with closed eyes and 
 **Caption line 1:** The face of truth is covered by a golden lid.
 **Caption line 2:** The covering is not ugly. It is shiny.
 **Closing line:** Lift it one inch. Truth likes witnesses.
+**Source:** — Īśā Upaniṣad 15
 
 **Particle colour:** gold — one luminous hue only, no mixing.
 

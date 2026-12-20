@@ -49,6 +49,7 @@ Fine black-and-white etching of a still night lake mirroring stars, with three f
 **Caption line 1:** Waking, dreaming, deep sleep — and a fourth that never sleeps.
 **Caption line 2:** It doesn't come and go, so it cannot be lost.
 **Closing line:** You were never the weather. You are the sky.
+**Source:** — Māṇḍūkya Upaniṣad 3–7
 
 **Particle colour:** purple — one luminous hue only, no mixing.
 

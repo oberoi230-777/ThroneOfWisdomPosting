@@ -49,6 +49,7 @@ Fine black-and-white etching of an intricate dew-covered spiderweb between dark 
 **Caption line 1:** As a spider sends forth its web, so the universe grows from the One.
 **Caption line 2:** Not a machine from outside — a web thrown from within.
 **Closing line:** Even tangled webs are made of single threads.
+**Source:** — Muṇḍaka Upaniṣad 1.1.7 · Bṛhadāraṇyaka Upaniṣad 2.5.19
 
 **Particle colour:** purple — one luminous hue only, no mixing.
 

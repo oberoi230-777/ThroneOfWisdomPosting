@@ -49,6 +49,7 @@ Fine black-and-white etching of an ancient stone temple bell with concentric rin
 **Caption line 1:** “OM. This syllable is all this.”
 **Caption line 2:** Three movements — waking, dreaming, sleep — and a silence after.
 **Closing line:** What remains when the sound ends is the door.
+**Source:** — Māṇḍūkya Upaniṣad 1–2
 
 **Particle colour:** gold — one luminous hue only, no mixing.
 

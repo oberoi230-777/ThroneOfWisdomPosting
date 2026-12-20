@@ -49,6 +49,7 @@ Fine black-and-white etching of an ornate ancient chariot wheel with trailing re
 **Caption line 1:** Body: chariot. Senses: horses. Mind: reins. Intellect: charioteer.
 **Caption line 2:** Most suffering is horses driving with the passenger asleep.
 **Closing line:** Today, hold one rein. That is enough to change the road.
+**Source:** — Kaṭha Upaniṣad 3.3–3.5
 
 **Particle colour:** gold — one luminous hue only, no mixing.
 

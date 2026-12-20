@@ -49,6 +49,7 @@ Fine black-and-white etching of a tiny rowboat with one standing figure crossing
 **Caption line 1:** From the unreal, lead me to the real. From darkness, to light.
 **Caption line 2:** The prayer never claims arrival — only direction.
 **Closing line:** Ask only for the next true step.
+**Source:** — Bṛhadāraṇyaka Upaniṣad 1.3.28
 
 **Particle colour:** gold — one luminous hue only, no mixing.
 

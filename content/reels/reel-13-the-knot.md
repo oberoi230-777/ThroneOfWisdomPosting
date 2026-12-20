@@ -49,6 +49,7 @@ Fine black-and-white etching of a knotted rope of fine fibres hanging in darknes
 **Caption line 1:** A knot is not the rope. It is the rope, tied against itself.
 **Caption line 2:** Doubt is not a wall. It loosens from one honest thread.
 **Closing line:** You are not looking for a new self. Only the thread.
+**Source:** — Muṇḍaka Upaniṣad 2.2.8 · Kaṭha Upaniṣad 6.15
 
 **Particle colour:** purple — one luminous hue only, no mixing.
 

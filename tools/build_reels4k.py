@@ -68,6 +68,7 @@ def parse_reel_md(slug: str) -> dict:
     return {
         "title": field("Title"),
         "lines": [field("Caption line 1"), field("Caption line 2"), field("Closing line")],
+        "source": field("Source"),
         "colour": colour,
     }
 
@@ -90,15 +91,15 @@ def build_text_layer(copy: dict) -> np.ndarray:
     im = Image.new("RGB", (W, H), (3, 3, 3))
     d = ImageDraw.Draw(im)
 
-    def centered(text, y, font, tracking=0):
+    def centered(text, y, font, tracking=0, fill=IVORY):
         if tracking:
             widths = [d.textlength(c, font=font) + tracking for c in text]
             x = (W - sum(widths)) / 2
             for c, cw in zip(text, widths):
-                d.text((x, y), c, font=font, fill=IVORY)
+                d.text((x, y), c, font=font, fill=fill)
                 x += cw
         else:
-            d.text(((W - d.textlength(text, font=font)) / 2, y), text, font=font, fill=IVORY)
+            d.text(((W - d.textlength(text, font=font)) / 2, y), text, font=font, fill=fill)
 
     centered("THE THRONE OF WISDOM", 168, ImageFont.truetype(SERIF, 54), tracking=17)
     f_title = ImageFont.truetype(SERIF_BOLD, 132 if len(copy["title"]) <= 22 else 112)
@@ -112,6 +113,7 @@ def build_text_layer(copy: dict) -> np.ndarray:
             y += 88
         y += 18
 
+    centered(copy["source"], y + 8, ImageFont.truetype(SERIF, 42), fill=(172, 161, 143))
     centered("@thethroneofwisdom", 3568, ImageFont.truetype(SERIF, 52))
     return np.asarray(im)
 
@@ -142,10 +144,16 @@ def gather_particles(reel: dict, rng: np.random.Generator):
         arr_s = np.asarray(art)
 
     gray = arr_s.max(axis=2)
-    ys, xs = np.where(gray > 90)
+    # adaptive threshold: faint etching art keeps its marks
+    thr = 90
+    for cand in (90, 75, 60, 45):
+        thr = cand
+        ys, xs = np.where(gray > cand)
+        if len(xs) >= 60000:
+            break
     n_all = len(xs)
     keep_p = min(0.72, TARGET_PARTICLES / max(1, n_all))
-    lit = gray > 90
+    lit = gray > thr
     density = box_density(lit.astype(np.float32), k=9)
     # keep generous black gaps: thin the densest areas harder, keep contours
     thin = 1 - 0.55 * np.clip(density[ys, xs] - 0.30, 0, 0.7)
@@ -170,7 +178,7 @@ def gather_particles(reel: dict, rng: np.random.Generator):
     b[interior] = 0.65 + 0.25 * rng.random(interior.sum())
     b[accents] = 0.30 + 0.16 * rng.random(accents.sum())
     b[emitted] = 0.92
-    b *= 0.72 + 0.28 * (g / 255.0)
+    b *= 0.72 + 0.28 * np.clip(g / max(120.0, float(np.percentile(g, 99.5))), 0, 1)
 
     return xs, ys, scale, ox, oy, n, contour, interior, accents, emitted, b
 
@@ -233,7 +241,7 @@ def render_reel(reel, copy, out_dir: Path):
     mp4 = out_dir / "reel-4k.mp4"
     writer = imageio.get_writer(str(mp4), fps=FPS, codec="libx264", quality=3,
                                 macro_block_size=1, ffmpeg_log_level="error",
-                                output_params=["-preset", "medium"])
+                                output_params=["-preset", "medium", "-movflags", "+faststart"])
     first_frame = None
     t0 = time.time()
     try:

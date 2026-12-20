@@ -49,6 +49,7 @@ Fine black-and-white etching of a small child standing before a great dark carve
 **Caption line 1:** A boy walked into Death's house and refused every gift.
 **Caption line 2:** Comfort is not the same as answers.
 **Closing line:** Ask your third boon — the question beneath the résumé.
+**Source:** — Kaṭha Upaniṣad 1.1.20–21
 
 **Particle colour:** purple — one luminous hue only, no mixing.
 

@@ -49,6 +49,7 @@ Fine black-and-white etching of two mirrored human silhouettes facing each other
 **Caption line 1:** Where there is duality, one sees another.
 **Caption line 2:** Where all becomes the Self — who sees whom?
 **Closing line:** Separation is real at the skin. It is not the last word.
+**Source:** — Bṛhadāraṇyaka Upaniṣad 2.4.14
 
 **Particle colour:** purple — one luminous hue only, no mixing.
 

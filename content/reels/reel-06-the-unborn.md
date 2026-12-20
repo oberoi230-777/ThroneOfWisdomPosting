@@ -49,6 +49,7 @@ Fine black-and-white etching of a small ancient oil lamp with a steady flame and
 **Caption line 1:** “The Self is not born, nor does it die.”
 **Caption line 2:** Everything you can point to changes — and something watches it change.
 **Closing line:** What loss cannot reach in you is not going anywhere.
+**Source:** — Kaṭha Upaniṣad 1.2.18
 
 **Particle colour:** gold — one luminous hue only, no mixing.
 

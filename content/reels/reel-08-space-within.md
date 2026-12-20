@@ -49,6 +49,7 @@ Fine black-and-white etching of an ornate keyhole-shaped opening in a dark wall,
 **Caption line 1:** A space within the heart, small as a grain of rice.
 **Caption line 2:** Inside it, the whole universe rests.
 **Closing line:** You are not small. You are the room the sky lives in.
+**Source:** — Chāndogya Upaniṣad 8.1.1–3
 
 **Particle colour:** purple — one luminous hue only, no mixing.
 
