@@ -238,9 +238,11 @@ def render_reel(reel, copy, out_dir: Path):
 
     out_dir.mkdir(parents=True, exist_ok=True)
     mp4 = out_dir / "reel-4k.mp4"
-    writer = imageio.get_writer(str(mp4), fps=FPS, codec="libx264", quality=3,
+    writer = imageio.get_writer(str(mp4), fps=FPS, codec="libx264", quality=None,
                                 macro_block_size=1, ffmpeg_log_level="error",
-                                output_params=["-preset", "medium", "-movflags", "+faststart"])
+                                output_params=["-crf", "24", "-preset", "medium",
+                                               "-x264-params", "deblock=-2,-2:aq-mode=3",
+                                               "-movflags", "+faststart"])
     first_frame = None
     t0 = time.time()
     try:
