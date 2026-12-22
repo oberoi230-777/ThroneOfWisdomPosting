@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Cinematic explainer v2: The Fourth State (Mandukya Upanishad 3-7), ~42s.
+"""Cinematic explainer v3: The Fourth State (Mandukya Upanishad 3-7), ~45s.
 
 Ten scenes with crossfades, Ken Burns motion, drifting stipple particles,
 animated sound-ring pulses, and a mixed voiceover + ambient pad.
+Text uses heavy sans-serif with dark outline strokes for maximum clarity.
 
 Voice segments live in assets/explainers/01-fourth-state-explained/voice/seg-1..10.mp3
 (scene timings derive from their measured durations).
@@ -34,15 +35,16 @@ END_HOLD = 1.4     # final hold after the CTA line
 XFADE = 0.55       # crossfade between scenes
 
 BG = (5, 6, 9)
-IVORY = (243, 235, 221)
-MUTED = (199, 192, 181)
-SOURCE = (185, 171, 142)
-HUE = (155, 114, 232)
+IVORY = (255, 253, 248)     # brighter for clarity
+MUTED = (214, 208, 197)
+SOURCE = (222, 212, 190)    # brighter source lines
+HUE = (185, 150, 255)       # brighter accent
+STROKE = (10, 8, 18)        # dark outline behind all text
 RAMP = [(84, 50, 165), (150, 110, 235), (218, 194, 255)]
 
 FD = "/usr/share/fonts/truetype/dejavu/"
-SERIF = FD + "DejaVuSerif.ttf"
-SERIF_B = FD + "DejaVuSerif-Bold.ttf"
+SANS = FD + "DejaVuSans.ttf"
+SANS_B = FD + "DejaVuSans-Bold.ttf"
 
 FFMPEG = imageio_ffmpeg.get_ffmpeg_exe()
 
@@ -74,7 +76,7 @@ def cover(im, tw, th, bias=0.5):
     return im.crop((x, y, x + tw, y + th))
 
 
-def vgrad_darken(im, top_rows=700, bot_rows=900, top_k=0.35, mid_k=0.62, bot_k=0.30):
+def vgrad_darken(im, top_rows=700, bot_rows=900, top_k=0.35, mid_k=0.58, bot_k=0.30):
     a = np.asarray(im).astype(np.float32)
     h = a.shape[0]
     prof = np.full(h, mid_k, np.float32)
@@ -88,23 +90,26 @@ def text_layer(items, w=W, h=H):
     im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
     for it in items:
-        font = ImageFont.truetype(it.get("font", SERIF), it["size"])
+        font = ImageFont.truetype(it.get("font", SANS), it["size"])
+        stroke = it.get("stroke", 5)
         raw = it["text"] if isinstance(it["text"], list) else [it["text"]]
         lines = []
         for r in raw:
             lines.extend(r.split("\n"))
         y = it["y"]
         for ln in lines:
+            kw = dict(font=font, fill=it["fill"],
+                      stroke_width=stroke, stroke_fill=STROKE)
             if it.get("spaced"):
                 widths = [d.textlength(ch, font=font) for ch in ln]
                 total = sum(widths) + it.get("spacing", 6) * max(0, len(ln) - 1)
                 x = (w - total) / 2
                 for ch, cw in zip(ln, widths):
-                    d.text((x, y), ch, font=font, fill=it["fill"])
+                    d.text((x, y), ch, **kw)
                     x += cw + it.get("spacing", 6)
             else:
                 tw_ = d.textlength(ln, font=font)
-                d.text(((w - tw_) / 2, y), ln, font=font, fill=it["fill"])
+                d.text(((w - tw_) / 2, y), ln, **kw)
             y += it.get("lh", int(it["size"] * 1.35))
     return im
 
@@ -193,69 +198,63 @@ def main():
     SRC = {"hero": hero, "why": why, "aum": aum, "waking": waking,
            "dreaming": dreaming, "sleep": sleep, "silence": silence}
 
-    def K(text, y=1280):
-        return {"text": text, "y": y, "size": 52, "font": SERIF, "fill": HUE,
-                "spaced": True, "spacing": 10}
+    def K(text, y=1270):
+        return {"text": text, "y": y, "size": 58, "font": SANS_B, "fill": HUE,
+                "spaced": True, "spacing": 11, "stroke": 4}
 
     def S(text, y):
-        return {"text": text, "y": y, "size": 46, "font": SERIF, "fill": SOURCE}
+        return {"text": text, "y": y, "size": 54, "font": SANS, "fill": SOURCE,
+                "stroke": 4}
+
+    def M(text, y, lh=150, size=104, fill=IVORY, font=SANS_B):
+        return {"text": text, "y": y, "size": size, "font": font, "fill": fill,
+                "lh": lh, "stroke": 6}
 
     scenes = [
         {"bg": "hero", "z": (1.00, 1.07), "bias": 0.42, "fx": None, "text": [
-            K("THE FOURTH STATE", 1180),
-            {"text": "There's a state of you\nthat never sleeps.", "y": 1320, "size": 150,
-             "font": SERIF_B, "fill": IVORY, "lh": 190},
+            K("THE FOURTH STATE", 1160),
+            M("There's a state of you\nthat never sleeps.", 1310, lh=205, size=156),
             S("M\u0101\u1e47\u1e0dkya Upani\u1e63ad 3\u20137", 1810)]},
         {"bg": "aum", "z": (1.02, 1.10), "bias": 0.5, "fx": "rings", "text": [
             K("ONE SOUND \u00b7 AUM"),
-            {"text": "Your whole life\nis one sound: AUM.", "y": 1420, "size": 92,
-             "font": SERIF, "fill": IVORY, "lh": 132},
-            S("M\u0101\u1e47\u1e0dkya Upani\u1e63ad 3\u20137", 1800)]},
+            M("Your whole life\nis one sound: AUM.", 1420),
+            S("M\u0101\u1e47\u1e0dkya Upani\u1e63ad 3\u20137", 1810)]},
         {"bg": "waking", "z": (1.06, 1.00), "bias": 0.5, "fx": None, "text": [
             K("A \u00b7 WAKING"),
-            {"text": "What you see,\nright now.", "y": 1440, "size": 92,
-             "font": SERIF, "fill": IVORY, "lh": 132},
+            M("What you see,\nright now.", 1420),
             S("the outward-facing state", 1810)]},
         {"bg": "dreaming", "z": (1.00, 1.06), "bias": 0.45, "fx": None, "text": [
             K("U \u00b7 DREAMING"),
-            {"text": "The world behind\nclosed eyes.", "y": 1440, "size": 92,
-             "font": SERIF, "fill": IVORY, "lh": 132},
+            M("The world behind\nclosed eyes.", 1420),
             S("made of memory and desire", 1810)]},
-        {"bg": "sleep", "z": (1.02, 1.05), "bias": 0.55, "fx": None, "dim": 0.45, "text": [
+        {"bg": "sleep", "z": (1.02, 1.05), "bias": 0.55, "fx": None, "dim": 0.45,
+         "text": [
             K("M \u00b7 DEEP SLEEP"),
-            {"text": "Silence,\nwithout dreams.", "y": 1440, "size": 92,
-             "font": SERIF, "fill": IVORY, "lh": 132},
+            M("Silence,\nwithout dreams.", 1420),
             S("no self, no world, no wanting", 1810)]},
         {"bg": "silence", "z": (1.00, 1.08), "bias": 0.5, "fx": "pulse", "text": [
             K("THE FOURTH"),
-            {"text": "The silence after\nthe sound ends.", "y": 1440, "size": 92,
-             "font": SERIF, "fill": IVORY, "lh": 132},
+            M("The silence after\nthe sound ends.", 1420),
             S("AUM has one part that is not a sound", 1810)]},
         {"bg": "why", "z": (1.08, 1.02), "bias": 0.45, "fx": None, "text": [
             K("TUR\u012aYA \u00b7 THE FOURTH"),
-            {"text": "Not asleep. Not awake.", "y": 1420, "size": 88,
-             "font": SERIF_B, "fill": IVORY, "lh": 128},
-            {"text": "Awareness itself.", "y": 1570, "size": 88,
-             "font": SERIF_B, "fill": HUE, "lh": 128},
-            S("the witness of all three", 1800)]},
+            M("Not asleep. Not awake.", 1400, lh=142, size=98),
+            M("Awareness itself.", 1550, lh=142, size=98, fill=HUE),
+            S("the witness of all three", 1810)]},
         {"bg": "aum", "z": (1.16, 1.00), "bias": 0.5, "fx": None, "text": [
-            {"text": "It never sleeps,", "y": 1440, "size": 120,
-             "font": SERIF_B, "fill": IVORY, "lh": 165},
-            {"text": "so it cannot be lost.", "y": 1620, "size": 120,
-             "font": SERIF_B, "fill": HUE, "lh": 165}]},
+            M("It never sleeps,", 1420, lh=178, size=128),
+            M("so it cannot be lost.", 1600, lh=178, size=128, fill=HUE)]},
         {"bg": "hero", "z": (1.06, 1.00), "bias": 0.47, "fx": None, "text": [
-            {"text": "\u201cYou were never\nthe weather.", "y": 1310, "size": 116,
-             "font": SERIF_B, "fill": IVORY, "lh": 168},
-            {"text": "You are the sky.\u201d", "y": 1660, "size": 116,
-             "font": SERIF_B, "fill": HUE, "lh": 168},
-            S("\u2014 M\u0101\u1e47\u1e0dkya Upani\u1e63ad 3\u20137", 1930)]},
+            M("\u201cYou were never\nthe weather.", 1300, lh=182, size=128),
+            M("You are the sky.\u201d", 1670, lh=182, size=128, fill=HUE),
+            S("\u2014 M\u0101\u1e47\u1e0dkya Upani\u1e63ad 3\u20137", 1950)]},
         {"bg": "hero", "z": (1.02, 1.02), "bias": 0.5, "fx": "halo", "text": [
-            {"text": "@thethroneofwisdom", "y": 1520, "size": 60,
-             "font": SERIF, "fill": IVORY},
-            {"text": "Follow \u2014 one Upanishad at a time.", "y": 1660, "size": 64,
-             "font": SERIF_B, "fill": HUE},
-            {"text": "THE UPANISHAD REELS", "y": 1810, "size": 44, "font": SERIF,
-             "fill": SOURCE, "spaced": True, "spacing": 8}]},
+            {"text": "@thethroneofwisdom", "y": 1510, "size": 66, "font": SANS,
+             "fill": IVORY, "stroke": 5},
+            M("Follow \u2014 one Upanishad at a time.", 1670, lh=90, size=70,
+              fill=HUE),
+            {"text": "THE UPANISHAD REELS", "y": 1830, "size": 52, "font": SANS,
+             "fill": SOURCE, "spaced": True, "spacing": 9, "stroke": 4}]},
     ]
     layers = [text_layer(sc["text"]) for sc in scenes]
 
@@ -361,6 +360,7 @@ def main():
     reader.close()
     tmp.unlink()
     (OUT / "pad.wav").unlink(missing_ok=True)
+    (OUT / "voice-track.wav").unlink(missing_ok=True)
     print("Done:", final, f"({total:.1f}s)")
 
 

@@ -55,7 +55,7 @@
   <h2 class="feature-title">Cinematic Explainers — the teaching, in full</h2>
   <p class="feature-sub">Narration · 10 scenes · beautiful visuals · detailed verse explanation</p>
   <div class="feature">
-    <video src="../assets/explainers/01-fourth-state-explained/explainer-1080.mp4?v=1" poster="../assets/explainers/01-fourth-state-explained/poster.png?v=1" controls playsinline preload="metadata"></video>
+    <video src="../assets/explainers/01-fourth-state-explained/explainer-1080.mp4?v=2" poster="../assets/explainers/01-fourth-state-explained/poster.png?v=2" controls playsinline preload="metadata"></video>
     <div class="feature-info">
       <span class="chip purple">Purple · Voiceover</span>
       <h3>The Fourth State — 44.7 s</h3>
@@ -64,11 +64,27 @@
       And the fourth is the silence after the sound ends — <em>turīya, awareness itself</em>.<br>
       <em>You were never the weather. You are the sky.</em></p>
       <p class="src">— Māṇḍūkya Upaniṣad 3–7 · calm Indian narration over an ambient pad, every word burnt in</p>
-      <p class="meta"><a href="../assets/explainers/01-fourth-state-explained/explainer-1080.mp4?v=1" download>⬇ 1080 × 1920 · 36 MB (post this)</a> ·
-      <a href="../assets/explainers/01-fourth-state-explained/explainer-4k.mp4?v=1" download>⬇ 4K master · 63 MB</a> ·
-      <a href="../assets/explainers/01-fourth-state-explained/poster.png?v=1" download>poster</a></p>
+      <p class="meta"><a href="../assets/explainers/01-fourth-state-explained/explainer-1080.mp4?v=2" download>⬇ 1080 × 1920 (post this)</a> ·
+      <a href="../assets/explainers/01-fourth-state-explained/explainer-4k.mp4?v=2" download>⬇ 4K master</a> ·
+      <a href="../assets/explainers/01-fourth-state-explained/poster.png?v=2" download>poster</a></p>
       <button class="copycap" id="copy-exp">📋 copy post caption</button>
       <p class="meta" style="margin-top:6px">Also available: <a href="../assets/explainers/01-the-fourth-state-30s/explainer-1080.mp4?v=1" download>31 s quick cut · 1080</a> · <a href="../assets/explainers/01-the-fourth-state-30s/explainer-4k.mp4?v=1" download>31 s · 4K</a></p>
+    </div>
+  </div>
+
+  <div class="feature" style="margin-top:32px">
+    <video src="../assets/explainers/02-neti-neti-explained/explainer-1080.mp4?v=1" poster="../assets/explainers/02-neti-neti-explained/poster.png?v=1" controls playsinline preload="metadata"></video>
+    <div class="feature-info">
+      <span class="chip purple">Purple · Voiceover</span>
+      <h3>Neti Neti — 44.7 s</h3>
+      <p class="lines">You are not what moves through you.<br>
+      <em>Neti, neti — not this, not this.</em> The art of subtraction: not the mood, not the role, not the old story.<br>
+      <em>Whatever remains when the naming pauses is you.</em></p>
+      <p class="src">— Bṛhadāraṇyaka Upaniṣad 2.3.6 · calm Indian narration over an ambient pad, every word burnt in</p>
+      <p class="meta"><a href="../assets/explainers/02-neti-neti-explained/explainer-1080.mp4?v=1" download>⬇ 1080 × 1920 (post this)</a> ·
+      <a href="../assets/explainers/02-neti-neti-explained/explainer-4k.mp4?v=1" download>⬇ 4K master</a> ·
+      <a href="../assets/explainers/02-neti-neti-explained/poster.png?v=1" download>poster</a></p>
+      <button class="copycap" id="copy-exp2">📋 copy post caption</button>
     </div>
   </div>
 </section>
@@ -364,6 +380,15 @@
     navigator.clipboard.writeText(EXP_CAPTION).then(() => {
       expBtn.textContent = '✓ caption copied';
       setTimeout(() => (expBtn.textContent = '📋 copy post caption'), 1600);
+    });
+  });
+
+  const EXP2_CAPTION = `Not the mood. Not the role. Not the old story.\n\nNeti, neti — not this, not this. The sages' method of finding yourself by subtraction. Each "not this" loosens a name that was never really yours.\n\nWhatever remains when the naming pauses is you.\n\n— Bṛhadāraṇyaka Upaniṣad 2.3.6\n\n#NetiNeti #SelfInquiry #Vedanta #Advaita #Upanishad #Consciousness #WhoAmI #AncientWisdom #SanatanaDharma #SpiritualWisdom #Meditation #Stillness #TheThroneOfWisdom`;
+  const exp2Btn = document.getElementById('copy-exp2');
+  if (exp2Btn) exp2Btn.addEventListener('click', () => {
+    navigator.clipboard.writeText(EXP2_CAPTION).then(() => {
+      exp2Btn.textContent = '✓ caption copied';
+      setTimeout(() => (exp2Btn.textContent = '📋 copy post caption'), 1600);
     });
   });
 </script>
