@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
-"""30-second cinematic explainer: The Fourth State (Mandukya Upanishad 3-7).
+"""Cinematic explainer v2: The Fourth State (Mandukya Upanishad 3-7), ~42s.
 
-Renders a 2160x3840 narrated reel: five scenes (hook / three states / the
-fourth / verse / CTA) with Ken Burns motion, drifting stipple particles,
-fading text beats, and a mixed voiceover + ambient pad.
+Ten scenes with crossfades, Ken Burns motion, drifting stipple particles,
+animated sound-ring pulses, and a mixed voiceover + ambient pad.
 
-Voice segments live in assets/explainers/01-the-fourth-state-30s/voice/seg-1..5.mp3
-(scene timings are derived from their measured durations).
+Voice segments live in assets/explainers/01-fourth-state-explained/voice/seg-1..10.mp3
+(scene timings derive from their measured durations).
 """
 import argparse
 import math
@@ -21,17 +20,18 @@ import imageio_ffmpeg
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parent.parent
+ART = ROOT / "assets" / "explainers" / "art"
 HERO = ROOT / "assets" / "reel-art" / "01-the-fourth-state.png"
-VIG_IDEA = ROOT / "assets" / "carousel-art" / "01-the-fourth-state-idea.png"
 VIG_WHY = ROOT / "assets" / "carousel-art" / "01-the-fourth-state-why.png"
-OUT = ROOT / "assets" / "explainers" / "01-the-fourth-state-30s"
+OUT = ROOT / "assets" / "explainers" / "01-fourth-state-explained"
 VOICE = OUT / "voice"
 
 W, H = 2160, 3840
 FPS = 25
-GAP = 0.85         # breathing room after each voice segment
+GAP = 0.5          # breathing room after each voice segment
 LEAD = 0.25        # voice starts this long after a scene begins
-END_HOLD = 1.2     # final hold after the CTA line
+END_HOLD = 1.4     # final hold after the CTA line
+XFADE = 0.55       # crossfade between scenes
 
 BG = (5, 6, 9)
 IVORY = (243, 235, 221)
@@ -72,10 +72,6 @@ def cover(im, tw, th, bias=0.5):
     x = (nw - tw) // 2
     y = int((nh - th) * bias)
     return im.crop((x, y, x + tw, y + th))
-
-
-def darken(im, k):
-    return Image.fromarray((np.asarray(im).astype(np.float32) * k).astype(np.uint8))
 
 
 def vgrad_darken(im, top_rows=700, bot_rows=900, top_k=0.35, mid_k=0.62, bot_k=0.30):
@@ -134,6 +130,21 @@ def halo_marks(draw, cx, cy, r, n, rng, alpha=1.0):
         draw.ellipse((x - s, y - s, x + s, y + s), fill=c)
 
 
+def pulse_rings(draw, t, cx, cy, n=4, maxr=1150, speed=300, spread=1.0):
+    for k in range(n):
+        r = ((t * speed * spread + k * maxr / n) % maxr)
+        if r < 40:
+            continue
+        a = int(200 * (1 - r / maxr))
+        m = max(36, int(2 * math.pi * r / 13))
+        for j in range(m):
+            ang = math.tau * j / m + k * 0.4
+            x = cx + r * math.cos(ang)
+            y = cy + r * math.sin(ang) * 0.94
+            s = 2.1
+            draw.ellipse((x - s, y - s, x + s, y + s), fill=(150, 110, 235, a))
+
+
 def measure_mp3(path):
     r = subprocess.run([FFMPEG, "-i", str(path)], capture_output=True, text=True)
     m = re.search(r"Duration: (\d+):(\d+):(\d+\.\d+)", r.stderr)
@@ -163,58 +174,91 @@ def main():
     ap.add_argument("--quality", default="26")
     args = ap.parse_args()
 
-    durs = [measure_mp3(VOICE / f"seg-{i}.mp3") for i in range(1, 6)]
-    scenes = []
-    t = 0.0
+    durs = [measure_mp3(VOICE / f"seg-{i}.mp3") for i in range(1, 11)]
+    bounds = [0.0]
     for i, d in enumerate(durs):
-        hold = END_HOLD if i == 4 else GAP
-        scenes.append({"t0": t, "t1": t + d + LEAD + hold, "voice": i, "vstart": t + LEAD})
-        t += d + LEAD + hold
-    total = t
-    print("timeline:", [f"{s['t0']:.2f}-{s['t1']:.2f}" for s in scenes], f"total={total:.2f}s", flush=True)
+        hold = END_HOLD if i == 9 else GAP
+        bounds.append(bounds[-1] + d + LEAD + hold)
+    total = bounds[-1]
+    vstarts = [bounds[i] + LEAD for i in range(10)]
+    print("bounds:", [f"{b:.2f}" for b in bounds], f"total={total:.2f}s", flush=True)
 
     hero = tint_art(Image.open(HERO).convert("RGB"))
-    idea = tint_art(Image.open(VIG_IDEA).convert("RGB"))
     why = tint_art(Image.open(VIG_WHY).convert("RGB"))
+    aum = tint_art(Image.open(ART / "aum.png").convert("RGB"))
+    waking = tint_art(Image.open(ART / "waking.png").convert("RGB"))
+    dreaming = tint_art(Image.open(ART / "dreaming.png").convert("RGB"))
+    sleep = tint_art(Image.open(ART / "sleep.png").convert("RGB"))
+    silence = tint_art(Image.open(ART / "silence.png").convert("RGB"))
+    SRC = {"hero": hero, "why": why, "aum": aum, "waking": waking,
+           "dreaming": dreaming, "sleep": sleep, "silence": silence}
 
-    f_title = ImageFont.truetype(SERIF_B, 150)
-    f_line = ImageFont.truetype(SERIF, 66)
-    f_small = ImageFont.truetype(SERIF, 48)
-    f_beat = ImageFont.truetype(SERIF, 72)
-    f_quote = ImageFont.truetype(SERIF_B, 104)
-    f_handle = ImageFont.truetype(SERIF, 60)
-    f_cta = ImageFont.truetype(SERIF_B, 64)
+    def K(text, y=1280):
+        return {"text": text, "y": y, "size": 52, "font": SERIF, "fill": HUE,
+                "spaced": True, "spacing": 10}
 
-    layers = [
-        text_layer([
-            {"text": "THE FOURTH STATE", "y": 1180, "size": 52, "font": SERIF, "fill": HUE, "spaced": True, "spacing": 10},
-            {"text": "There's a state of you\nthat never sleeps.", "y": 1320, "size": 150, "font": SERIF_B, "fill": IVORY, "lh": 190},
-            {"text": "M\u0101\u1e47\u1e0dkya Upani\u1e63ad 3\u20137", "y": 1810, "size": 48, "font": SERIF, "fill": SOURCE},
-        ]),
-        text_layer([
-            {"text": "THE THREE STATES", "y": 1330, "size": 52, "font": SERIF, "fill": HUE, "spaced": True, "spacing": 10},
-            {"text": ["Every day you move through", "three states:"], "y": 1470, "size": 72, "font": SERIF, "fill": IVORY, "lh": 108},
-            {"text": "waking \u00b7 dreaming \u00b7 deep sleep", "y": 1720, "size": 72, "font": SERIF_B, "fill": HUE, "lh": 108},
-            {"text": "The M\u0101\u1e47\u1e0dkya Upani\u1e63ad calls these\nthree quarters of what you are.", "y": 1880, "size": 60, "font": SERIF, "fill": MUTED, "lh": 92},
-        ]),
-        text_layer([
-            {"text": "THE FOURTH \u00b7 TUR\u012aYA", "y": 1300, "size": 52, "font": SERIF, "fill": HUE, "spaced": True, "spacing": 10},
-            {"text": ["And it names a fourth \u2014", "the awareness watching", "all three."], "y": 1440, "size": 72, "font": SERIF, "fill": IVORY, "lh": 108},
-            {"text": "It never sleeps,\nso it cannot be lost.", "y": 1840, "size": 66, "font": SERIF_B, "fill": HUE, "lh": 100},
-        ]),
-        text_layer([
-            {"text": ["\u201cYou were never the weather.", "You are the sky.\u201d"], "y": 1500, "size": 104, "font": SERIF_B, "fill": IVORY, "lh": 150},
-            {"text": "\u2014 M\u0101\u1e47\u1e0dkya Upani\u1e63ad 3\u20137", "y": 1900, "size": 52, "font": SERIF, "fill": SOURCE},
-            {"text": "Tur\u012bya \u00b7 the fourth state", "y": 1990, "size": 44, "font": SERIF, "fill": SOURCE},
-        ]),
-        text_layer([
-            {"text": "@thethroneofwisdom", "y": 1520, "size": 60, "font": SERIF, "fill": IVORY},
-            {"text": "Follow \u2014 one Upanishad at a time.", "y": 1660, "size": 64, "font": SERIF_B, "fill": HUE},
-            {"text": "The Upanishad Reels", "y": 1810, "size": 44, "font": SERIF, "fill": SOURCE, "spaced": True, "spacing": 8},
-        ]),
+    def S(text, y):
+        return {"text": text, "y": y, "size": 46, "font": SERIF, "fill": SOURCE}
+
+    scenes = [
+        {"bg": "hero", "z": (1.00, 1.07), "bias": 0.42, "fx": None, "text": [
+            K("THE FOURTH STATE", 1180),
+            {"text": "There's a state of you\nthat never sleeps.", "y": 1320, "size": 150,
+             "font": SERIF_B, "fill": IVORY, "lh": 190},
+            S("M\u0101\u1e47\u1e0dkya Upani\u1e63ad 3\u20137", 1810)]},
+        {"bg": "aum", "z": (1.02, 1.10), "bias": 0.5, "fx": "rings", "text": [
+            K("ONE SOUND \u00b7 AUM"),
+            {"text": "Your whole life\nis one sound: AUM.", "y": 1420, "size": 92,
+             "font": SERIF, "fill": IVORY, "lh": 132},
+            S("M\u0101\u1e47\u1e0dkya Upani\u1e63ad 3\u20137", 1800)]},
+        {"bg": "waking", "z": (1.06, 1.00), "bias": 0.5, "fx": None, "text": [
+            K("A \u00b7 WAKING"),
+            {"text": "What you see,\nright now.", "y": 1440, "size": 92,
+             "font": SERIF, "fill": IVORY, "lh": 132},
+            S("the outward-facing state", 1810)]},
+        {"bg": "dreaming", "z": (1.00, 1.06), "bias": 0.45, "fx": None, "text": [
+            K("U \u00b7 DREAMING"),
+            {"text": "The world behind\nclosed eyes.", "y": 1440, "size": 92,
+             "font": SERIF, "fill": IVORY, "lh": 132},
+            S("made of memory and desire", 1810)]},
+        {"bg": "sleep", "z": (1.02, 1.05), "bias": 0.55, "fx": None, "dim": 0.45, "text": [
+            K("M \u00b7 DEEP SLEEP"),
+            {"text": "Silence,\nwithout dreams.", "y": 1440, "size": 92,
+             "font": SERIF, "fill": IVORY, "lh": 132},
+            S("no self, no world, no wanting", 1810)]},
+        {"bg": "silence", "z": (1.00, 1.08), "bias": 0.5, "fx": "pulse", "text": [
+            K("THE FOURTH"),
+            {"text": "The silence after\nthe sound ends.", "y": 1440, "size": 92,
+             "font": SERIF, "fill": IVORY, "lh": 132},
+            S("AUM has one part that is not a sound", 1810)]},
+        {"bg": "why", "z": (1.08, 1.02), "bias": 0.45, "fx": None, "text": [
+            K("TUR\u012aYA \u00b7 THE FOURTH"),
+            {"text": "Not asleep. Not awake.", "y": 1420, "size": 88,
+             "font": SERIF_B, "fill": IVORY, "lh": 128},
+            {"text": "Awareness itself.", "y": 1570, "size": 88,
+             "font": SERIF_B, "fill": HUE, "lh": 128},
+            S("the witness of all three", 1800)]},
+        {"bg": "aum", "z": (1.16, 1.00), "bias": 0.5, "fx": None, "text": [
+            {"text": "It never sleeps,", "y": 1440, "size": 120,
+             "font": SERIF_B, "fill": IVORY, "lh": 165},
+            {"text": "so it cannot be lost.", "y": 1620, "size": 120,
+             "font": SERIF_B, "fill": HUE, "lh": 165}]},
+        {"bg": "hero", "z": (1.06, 1.00), "bias": 0.47, "fx": None, "text": [
+            {"text": "\u201cYou were never\nthe weather.", "y": 1310, "size": 116,
+             "font": SERIF_B, "fill": IVORY, "lh": 168},
+            {"text": "You are the sky.\u201d", "y": 1660, "size": 116,
+             "font": SERIF_B, "fill": HUE, "lh": 168},
+            S("\u2014 M\u0101\u1e47\u1e0dkya Upani\u1e63ad 3\u20137", 1930)]},
+        {"bg": "hero", "z": (1.02, 1.02), "bias": 0.5, "fx": "halo", "text": [
+            {"text": "@thethroneofwisdom", "y": 1520, "size": 60,
+             "font": SERIF, "fill": IVORY},
+            {"text": "Follow \u2014 one Upanishad at a time.", "y": 1660, "size": 64,
+             "font": SERIF_B, "fill": HUE},
+            {"text": "THE UPANISHAD REELS", "y": 1810, "size": 44, "font": SERIF,
+             "fill": SOURCE, "spaced": True, "spacing": 8}]},
     ]
+    layers = [text_layer(sc["text"]) for sc in scenes]
 
-    # drifting particles
     rng = np.random.default_rng(2026)
     n_p = 5200
     px0 = rng.uniform(0, W, n_p)
@@ -224,6 +268,43 @@ def main():
     psz = rng.uniform(0.8, 2.6, n_p)
     pcol = ramp_colour(rng.random(n_p), RAMP)
     pbright = rng.uniform(0.25, 1.0, n_p)
+
+    def render(i, t):
+        sc = scenes[i]
+        local = t - bounds[i]
+        dur = max(0.001, bounds[i + 1] - bounds[i])
+        prog = min(1.0, max(0.0, local / dur))
+        z0, z1 = sc["z"]
+        zoom = z0 + (z1 - z0) * prog
+        base = cover(SRC[sc["bg"]], int(W * zoom), int(H * zoom), bias=sc["bias"])
+        x0 = (base.width - W) // 2
+        y0 = (base.height - H) // 2
+        frame = vgrad_darken(base.crop((x0, y0, x0 + W, y0 + H)))
+
+        overlay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        d = ImageDraw.Draw(overlay)
+        xs = (px0 + pvx * t) % W
+        ys = (py0 + pvy * t) % H
+        dim = sc.get("dim", 1.0)
+        for j in range(n_p):
+            c = tuple(int(v * pbright[j] * dim) for v in pcol[j])
+            s = psz[j]
+            d.ellipse((xs[j] - s, ys[j] - s, xs[j] + s, ys[j] + s), fill=c + (200,))
+        if sc["fx"] == "rings":
+            pulse_rings(d, local, W / 2, H * 0.42, n=5, maxr=1250, speed=330)
+        elif sc["fx"] == "pulse":
+            pulse_rings(d, local, W / 2, H * 0.5, n=2, maxr=520, speed=90, spread=0.8)
+        elif sc["fx"] == "halo":
+            halo_marks(d, W / 2, 1180, 320, 1600, np.random.default_rng(7), alpha=0.9)
+        frame = Image.alpha_composite(frame.convert("RGBA"), overlay).convert("RGB")
+
+        tin = min(1.0, max(0.0, local / 0.55))
+        tout = min(1.0, max(0.0, (bounds[i + 1] - t) / 0.45))
+        s_txt = min(tin, tout)
+        if s_txt > 0:
+            lay = mask_alpha(layers[i], s_txt)
+            frame = Image.alpha_composite(frame.convert("RGBA"), lay).convert("RGB")
+        return frame
 
     OUT.mkdir(parents=True, exist_ok=True)
     tmp = OUT / "silent-4k.mp4"
@@ -235,73 +316,27 @@ def main():
     n_frames = int(round(total * FPS))
     for fi in range(n_frames):
         t = fi / FPS
-        si = max(i for i, s in enumerate(scenes) if t >= s["t0"] - 1e-6)
-        sc = scenes[si]
-        prog = (t - sc["t0"]) / max(0.001, sc["t1"] - sc["t0"])
-
-        # background with Ken Burns
-        if si == 0:
-            src = hero
-            zoom = 1.0 + 0.07 * prog
-            bias = 0.42
-        elif si == 1:
-            src = idea
-            zoom = 1.0 + 0.05 * prog
-            bias = 0.5
-        elif si == 2:
-            src = why
-            zoom = 1.06 - 0.05 * prog
-            bias = 0.45
-        elif si == 3:
-            src = hero
-            zoom = 1.10 - 0.06 * prog
-            bias = 0.5
-        else:
-            src = hero
-            zoom = 1.04
-            bias = 0.5
-        base = cover(src, int(W * zoom), int(H * zoom), bias=bias)
-        x0 = (base.width - W) // 2
-        y0 = (base.height - H) // 2
-        frame = base.crop((x0, y0, x0 + W, y0 + H))
-        frame = vgrad_darken(frame)
-
-        # particles
-        overlay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-        d = ImageDraw.Draw(overlay)
-        tt = t
-        xs = (px0 + pvx * tt) % W
-        ys = (py0 + pvy * tt) % H
-        for i in range(n_p):
-            c = tuple(int(v * pbright[i]) for v in pcol[i])
-            s = psz[i]
-            d.ellipse((xs[i] - s, ys[i] - s, xs[i] + s, ys[i] + s), fill=c + (200,))
-        if si == 4:
-            halo_marks(d, W / 2, 1180, 320, 1600, np.random.default_rng(7), alpha=0.9)
-        frame = Image.alpha_composite(frame.convert("RGBA"), overlay).convert("RGB")
-
-        # text with fades
-        tin = min(1.0, (t - sc["t0"]) / 0.55)
-        tout = min(1.0, (sc["t1"] - t) / 0.45)
-        s_txt = max(0.0, min(tin, tout))
-        if s_txt > 0:
-            lay = mask_alpha(layers[si], s_txt)
-            frame = Image.alpha_composite(frame.convert("RGBA"), lay).convert("RGB")
-
-        writer.append_data(np.asarray(frame))
-        if fi % 100 == 0:
+        i = max(k for k in range(10) if t >= bounds[k] - 1e-6)
+        cur = render(i, t)
+        half = XFADE / 2
+        if i > 0 and t < bounds[i] + half:
+            k = (t - (bounds[i] - half)) / XFADE
+            k = min(1.0, max(0.0, k))
+            prev = render(i - 1, t)
+            cur = Image.blend(prev, cur, k)
+        writer.append_data(np.asarray(cur))
+        if fi % 150 == 0:
             print(f"frame {fi}/{n_frames}", flush=True)
     writer.close()
 
-    # audio: pad + voice segments at measured offsets
     pad = OUT / "pad.wav"
     build_pad(total, pad)
     parts = ["-i", str(pad)]
     fc = ["[0:a]volume=0.16[pad]"]
     mixes = ["[pad]"]
-    for i, s in enumerate(scenes):
+    for i in range(10):
         parts += ["-i", str(VOICE / f"seg-{i + 1}.mp3")]
-        off = int(s["vstart"] * 1000)
+        off = int(vstarts[i] * 1000)
         fc.append(f"[{i + 1}:a]adelay={off}|{off}[v{i}]")
         mixes.append(f"[v{i}]")
     fc.append("".join(mixes) + f"amix=inputs={len(mixes)}:duration=longest:normalize=0[out]")
@@ -320,9 +355,12 @@ def main():
                     "-c:a", "copy", "-movflags", "+faststart", str(small)],
                    check=True, capture_output=True)
 
-    imageio.get_reader(str(final)).get_data(n_frames // 2)
-    Image.fromarray(imageio.get_reader(str(final)).get_data(30)).save(OUT / "poster.png", optimize=True)
+    reader = imageio.get_reader(str(final))
+    poster_t = bounds[8] + 1.4
+    Image.fromarray(reader.get_data(int(poster_t * FPS))).save(OUT / "poster.png", optimize=True)
+    reader.close()
     tmp.unlink()
+    (OUT / "pad.wav").unlink(missing_ok=True)
     print("Done:", final, f"({total:.1f}s)")
 
 
