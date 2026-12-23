@@ -119,6 +119,22 @@
       <button class="copycap" id="copy-exp4">📋 copy post caption</button>
     </div>
   </div>
+
+  <div class="feature" style="margin-top:32px">
+    <video src="../assets/explainers/05-the-chariot-explained/explainer-1080.mp4?v=1" poster="../assets/explainers/05-the-chariot-explained/poster.png?v=1" controls playsinline preload="metadata"></video>
+    <div class="feature-info">
+      <span class="chip gold">Gold · Voiceover</span>
+      <h3>The Chariot — 44.2 s</h3>
+      <p class="lines">Your life is a chariot. The sages drew the map.<br>
+      Body: chariot. Senses: horses. Mind: reins. Intellect: charioteer.<br>
+      <em>Today, hold one rein. That is enough to change the road.</em></p>
+      <p class="src">— Kaṭha Upaniṣad 3.3–3.5 · calm Indian narration over an ambient pad, every word burnt in</p>
+      <p class="meta"><a href="../assets/explainers/05-the-chariot-explained/explainer-1080.mp4?v=1" download>⬇ 1080 × 1920 (post this)</a> ·
+      <a href="../assets/explainers/05-the-chariot-explained/explainer-4k.mp4?v=1" download>⬇ 4K master</a> ·
+      <a href="../assets/explainers/05-the-chariot-explained/poster.png?v=1" download>poster</a></p>
+      <button class="copycap" id="copy-exp5">📋 copy post caption</button>
+    </div>
+  </div>
 </section>
 
 <div class="grid">
@@ -439,6 +455,15 @@
     navigator.clipboard.writeText(EXP4_CAPTION).then(() => {
       exp4Btn.textContent = '✓ caption copied';
       setTimeout(() => (exp4Btn.textContent = '📋 copy post caption'), 1600);
+    });
+  });
+
+  const EXP5_CAPTION = `Your life is a chariot. Do you know who is driving?\n\nBody: chariot. Senses: horses. Mind: reins. Intellect: charioteer. Most suffering is horses driving with the passenger asleep.\n\nToday, hold one rein. That is enough to change the road.\n\n— Kaṭha Upaniṣad 3.3–3.5\n\n#TheChariot #MindMastery #KathaUpanishad #Vedanta #Upanishad #Focus #Discipline #AncientWisdom #SanatanaDharma #SelfMastery #SpiritualWisdom #TheThroneOfWisdom`;
+  const exp5Btn = document.getElementById('copy-exp5');
+  if (exp5Btn) exp5Btn.addEventListener('click', () => {
+    navigator.clipboard.writeText(EXP5_CAPTION).then(() => {
+      exp5Btn.textContent = '✓ caption copied';
+      setTimeout(() => (exp5Btn.textContent = '📋 copy post caption'), 1600);
     });
   });
 </script>
