@@ -87,6 +87,22 @@
       <button class="copycap" id="copy-exp2">📋 copy post caption</button>
     </div>
   </div>
+
+  <div class="feature" style="margin-top:32px">
+    <video src="../assets/explainers/03-tat-tvam-asi-explained/explainer-1080.mp4?v=1" poster="../assets/explainers/03-tat-tvam-asi-explained/poster.png?v=1" controls playsinline preload="metadata"></video>
+    <div class="feature-info">
+      <span class="chip gold">Gold · Voiceover</span>
+      <h3>Tat Tvam Asi — 45.3 s</h3>
+      <p class="lines">There is a sentence that erases the distance between us.<br>
+      The story of a father and his proud young son — and the three words that undo the distance between them.<br>
+      <em>Tat tvam asi — you are that.</em></p>
+      <p class="src">— Chāndogya Upaniṣad 6.8.7 (Śvetaketu) · calm Indian narration over an ambient pad, every word burnt in</p>
+      <p class="meta"><a href="../assets/explainers/03-tat-tvam-asi-explained/explainer-1080.mp4?v=1" download>⬇ 1080 × 1920 (post this)</a> ·
+      <a href="../assets/explainers/03-tat-tvam-asi-explained/explainer-4k.mp4?v=1" download>⬇ 4K master</a> ·
+      <a href="../assets/explainers/03-tat-tvam-asi-explained/poster.png?v=1" download>poster</a></p>
+      <button class="copycap" id="copy-exp3">📋 copy post caption</button>
+    </div>
+  </div>
 </section>
 
 <div class="grid">
@@ -389,6 +405,15 @@
     navigator.clipboard.writeText(EXP2_CAPTION).then(() => {
       exp2Btn.textContent = '✓ caption copied';
       setTimeout(() => (exp2Btn.textContent = '📋 copy post caption'), 1600);
+    });
+  });
+
+  const EXP3_CAPTION = `One subtle essence. All of this. All of us.\n\n2,600 years ago, a father told his proud, freshly-studied son three words: tat tvam asi — you are that. Not a metaphor. A diagnosis. The finest essence of the world is what you are.\n\nThe same essence. A different costume.\n\n— Chāndogya Upaniṣad 6.8.7\n\n#TatTvamASI #YouAreThat #Vedanta #Advaita #Upanishad #Nonduality #Oneness #AncientWisdom #SanatanaDharma #Consciousness #SpiritualWisdom #TheThroneOfWisdom`;
+  const exp3Btn = document.getElementById('copy-exp3');
+  if (exp3Btn) exp3Btn.addEventListener('click', () => {
+    navigator.clipboard.writeText(EXP3_CAPTION).then(() => {
+      exp3Btn.textContent = '✓ caption copied';
+      setTimeout(() => (exp3Btn.textContent = '📋 copy post caption'), 1600);
     });
   });
 </script>
