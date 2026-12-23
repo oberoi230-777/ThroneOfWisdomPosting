@@ -103,6 +103,22 @@
       <button class="copycap" id="copy-exp3">📋 copy post caption</button>
     </div>
   </div>
+
+  <div class="feature" style="margin-top:32px">
+    <video src="../assets/explainers/04-two-birds-explained/explainer-1080.mp4?v=1" poster="../assets/explainers/04-two-birds-explained/poster.png?v=1" controls playsinline preload="metadata"></video>
+    <div class="feature-info">
+      <span class="chip gold">Gold · Voiceover</span>
+      <h3>The Two Birds — 42.2 s</h3>
+      <p class="lines">There are two birds inside you.<br>
+      One eats the sweet fruit and forgets. One only watches — and never fell.<br>
+      <em>The part of you that noticed is already free.</em></p>
+      <p class="src">— Muṇḍaka Upaniṣad 3.1.1–2 · calm Indian narration over an ambient pad, every word burnt in</p>
+      <p class="meta"><a href="../assets/explainers/04-two-birds-explained/explainer-1080.mp4?v=1" download>⬇ 1080 × 1920 (post this)</a> ·
+      <a href="../assets/explainers/04-two-birds-explained/explainer-4k.mp4?v=1" download>⬇ 4K master</a> ·
+      <a href="../assets/explainers/04-two-birds-explained/poster.png?v=1" download>poster</a></p>
+      <button class="copycap" id="copy-exp4">📋 copy post caption</button>
+    </div>
+  </div>
 </section>
 
 <div class="grid">
@@ -414,6 +430,15 @@
     navigator.clipboard.writeText(EXP3_CAPTION).then(() => {
       exp3Btn.textContent = '✓ caption copied';
       setTimeout(() => (exp3Btn.textContent = '📋 copy post caption'), 1600);
+    });
+  });
+
+  const EXP4_CAPTION = `Two birds. One tree. One of them is already free.\n\nThe Muṇḍaka Upaniṣad's picture of your whole inner life: one bird tastes the fruit and forgets — it grieves, gets lost in the tasting. The other only watches. The witness never gets lost in the tasting.\n\nThe part of you that noticed is already free.\n\n— Muṇḍaka Upaniṣad 3.1.1–2\n\n#TheTwoBirds #WitnessConsciousness #Vedanta #Upanishad #SelfRealization #Advaita #Mindfulness #AncientWisdom #SanatanaDharma #SpiritualWisdom #Stillness #TheThroneOfWisdom`;
+  const exp4Btn = document.getElementById('copy-exp4');
+  if (exp4Btn) exp4Btn.addEventListener('click', () => {
+    navigator.clipboard.writeText(EXP4_CAPTION).then(() => {
+      exp4Btn.textContent = '✓ caption copied';
+      setTimeout(() => (exp4Btn.textContent = '📋 copy post caption'), 1600);
     });
   });
 </script>
