@@ -167,6 +167,22 @@
       <button class="copycap" id="copy-exp7">📋 copy post caption</button>
     </div>
   </div>
+
+  <div class="feature" style="margin-top:32px">
+    <video src="../assets/explainers/08-the-space-within-explained/explainer-1080.mp4?v=1" poster="../assets/explainers/08-the-space-within-explained/poster.png?v=1" controls playsinline preload="metadata"></video>
+    <div class="feature-info">
+      <span class="chip purple">Purple · Voiceover</span>
+      <h3>The Space Within — 40.5 s</h3>
+      <p class="lines">There's a space inside your heart the size of a grain of rice.<br>
+      Inside it, the whole universe rests. Heaven and earth, sun and moon, held in that small room.<br>
+      <em>You are not small. You are the room the sky lives in.</em></p>
+      <p class="src">— Chāndogya Upaniṣad 8.1.1–3 (dahara-vidyā) · calm Indian narration over an ambient pad, every word burnt in</p>
+      <p class="meta"><a href="../assets/explainers/08-the-space-within-explained/explainer-1080.mp4?v=1" download>⬇ 1080 × 1920 (post this)</a> ·
+      <a href="../assets/explainers/08-the-space-within-explained/explainer-4k.mp4?v=1" download>⬇ 4K master</a> ·
+      <a href="../assets/explainers/08-the-space-within-explained/poster.png?v=1" download>poster</a></p>
+      <button class="copycap" id="copy-exp8">📋 copy post caption</button>
+    </div>
+  </div>
 </section>
 
 <div class="grid">
@@ -514,6 +530,15 @@
     navigator.clipboard.writeText(EXP7_CAPTION).then(() => {
       exp7Btn.textContent = '✓ caption copied';
       setTimeout(() => (exp7Btn.textContent = '📋 copy post caption'), 1600);
+    });
+  });
+
+  const EXP8_CAPTION = `There's a space inside your heart the size of a grain of rice.\n\nA space within the heart, small as a grain of rice. Inside it, the whole universe rests. You are not small. You are the room the sky lives in.\n\nClose your eyes. Find it. Then save this.\n\n— Chāndogya Upaniṣad 8.1.1–3\n\n#TheSpaceWithin #DaharaVidya #HeartSpace #InnerUniverse #Vedanta #Upanishad #Meditation #Consciousness #AncientWisdom #SanatanaDharma #SpiritualWisdom #TheThroneOfWisdom`;
+  const exp8Btn = document.getElementById('copy-exp8');
+  if (exp8Btn) exp8Btn.addEventListener('click', () => {
+    navigator.clipboard.writeText(EXP8_CAPTION).then(() => {
+      exp8Btn.textContent = '✓ caption copied';
+      setTimeout(() => (exp8Btn.textContent = '📋 copy post caption'), 1600);
     });
   });
 </script>
