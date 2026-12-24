@@ -183,6 +183,22 @@
       <button class="copycap" id="copy-exp8">📋 copy post caption</button>
     </div>
   </div>
+
+  <div class="feature" style="margin-top:32px">
+    <video src="../assets/explainers/09-the-salt-in-the-water-explained/explainer-1080.mp4?v=1" poster="../assets/explainers/09-the-salt-in-the-water-explained/poster.png?v=1" controls playsinline preload="metadata"></video>
+    <div class="feature-info">
+      <span class="chip purple">Purple · Voiceover</span>
+      <h3>The Salt in the Water — 41.0 s</h3>
+      <p class="lines">You can't find the Self with a microscope.<br>
+      A father dissolved salt in water. The son searched — nowhere to be found. Taste the water: everywhere salt.<br>
+      <em>Some things are found by looking. This one, by tasting.</em></p>
+      <p class="src">— Chāndogya Upaniṣad 6.13 · calm Indian narration over an ambient pad, every word burnt in</p>
+      <p class="meta"><a href="../assets/explainers/09-the-salt-in-the-water-explained/explainer-1080.mp4?v=1" download>⬇ 1080 × 1920 (post this)</a> ·
+      <a href="../assets/explainers/09-the-salt-in-the-water-explained/explainer-4k.mp4?v=1" download>⬇ 4K master</a> ·
+      <a href="../assets/explainers/09-the-salt-in-the-water-explained/poster.png?v=1" download>poster</a></p>
+      <button class="copycap" id="copy-exp9">📋 copy post caption</button>
+    </div>
+  </div>
 </section>
 
 <div class="grid">
@@ -539,6 +555,15 @@
     navigator.clipboard.writeText(EXP8_CAPTION).then(() => {
       exp8Btn.textContent = '✓ caption copied';
       setTimeout(() => (exp8Btn.textContent = '📋 copy post caption'), 1600);
+    });
+  });
+
+  const EXP9_CAPTION = `You can't find the Self with a microscope.\n\nDissolve salt in water. Find it as a thing — you cannot. Taste the water: unmistakable. The Self is like this.\n\nSome things are found by looking. This one, by tasting.\n\n— Chāndogya Upaniṣad 6.13\n\n#SaltInTheWater #DirectExperience #Chandogya #Vedanta #Upanishad #SelfKnowledge #Advaita #Seekers #AncientWisdom #SanatanaDharma #SpiritualWisdom #TheThroneOfWisdom`;
+  const exp9Btn = document.getElementById('copy-exp9');
+  if (exp9Btn) exp9Btn.addEventListener('click', () => {
+    navigator.clipboard.writeText(EXP9_CAPTION).then(() => {
+      exp9Btn.textContent = '✓ caption copied';
+      setTimeout(() => (exp9Btn.textContent = '📋 copy post caption'), 1600);
     });
   });
 </script>
