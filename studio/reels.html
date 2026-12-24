@@ -135,6 +135,22 @@
       <button class="copycap" id="copy-exp5">📋 copy post caption</button>
     </div>
   </div>
+
+  <div class="feature" style="margin-top:32px">
+    <video src="../assets/explainers/06-the-unborn-explained/explainer-1080.mp4?v=1" poster="../assets/explainers/06-the-unborn-explained/poster.png?v=1" controls playsinline preload="metadata"></video>
+    <div class="feature-info">
+      <span class="chip gold">Gold · Voiceover</span>
+      <h3>The Unborn — 44.9 s</h3>
+      <p class="lines">There is something in you that was never born.<br>
+      It came from nowhere. It never became anyone. Unborn. Eternal. Ancient.<br>
+      <em>What loss cannot reach in you is not going anywhere.</em></p>
+      <p class="src">— Kaṭha Upaniṣad 1.2.18 (na jāyate mriyate vā) · calm Indian narration over an ambient pad, every word burnt in</p>
+      <p class="meta"><a href="../assets/explainers/06-the-unborn-explained/explainer-1080.mp4?v=1" download>⬇ 1080 × 1920 (post this)</a> ·
+      <a href="../assets/explainers/06-the-unborn-explained/explainer-4k.mp4?v=1" download>⬇ 4K master</a> ·
+      <a href="../assets/explainers/06-the-unborn-explained/poster.png?v=1" download>poster</a></p>
+      <button class="copycap" id="copy-exp6">📋 copy post caption</button>
+    </div>
+  </div>
 </section>
 
 <div class="grid">
@@ -464,6 +480,15 @@
     navigator.clipboard.writeText(EXP5_CAPTION).then(() => {
       exp5Btn.textContent = '✓ caption copied';
       setTimeout(() => (exp5Btn.textContent = '📋 copy post caption'), 1600);
+    });
+  });
+
+  const EXP6_CAPTION = `What if the real you was never born?\n\nThe Self is not born, nor does it die. It came from nowhere. It never became anyone. Unborn. Eternal. Ancient.\n\nEverything you can point to changes — and something watches it change. What loss cannot reach in you is not going anywhere.\n\n— Kaṭha Upaniṣad 1.2.18\n\n#TheUnborn #Undying #KathaUpanishad #Vedanta #Upanishad #Immortality #Consciousness #Grief #Healing #AncientWisdom #SanatanaDharma #SpiritualWisdom #TheThroneOfWisdom`;
+  const exp6Btn = document.getElementById('copy-exp6');
+  if (exp6Btn) exp6Btn.addEventListener('click', () => {
+    navigator.clipboard.writeText(EXP6_CAPTION).then(() => {
+      exp6Btn.textContent = '✓ caption copied';
+      setTimeout(() => (exp6Btn.textContent = '📋 copy post caption'), 1600);
     });
   });
 </script>
