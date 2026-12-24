@@ -151,6 +151,22 @@
       <button class="copycap" id="copy-exp6">📋 copy post caption</button>
     </div>
   </div>
+
+  <div class="feature" style="margin-top:32px">
+    <video src="../assets/explainers/07-lead-me-to-the-real-explained/explainer-1080.mp4?v=1" poster="../assets/explainers/07-lead-me-to-the-real-explained/poster.png?v=1" controls playsinline preload="metadata"></video>
+    <div class="feature-info">
+      <span class="chip gold">Gold · Voiceover</span>
+      <h3>Lead Me to the Real — 45.2 s</h3>
+      <p class="lines">From the unreal, lead me to the real. From darkness, to light. From death, to immortality.<br>
+      Notice what it never asks for: more. The prayer never claims arrival — only direction.<br>
+      <em>Ask only for the next true step.</em></p>
+      <p class="src">— Bṛhadāraṇyaka Upaniṣad 1.3.28 · calm Indian narration over an ambient pad, every word burnt in</p>
+      <p class="meta"><a href="../assets/explainers/07-lead-me-to-the-real-explained/explainer-1080.mp4?v=1" download>⬇ 1080 × 1920 (post this)</a> ·
+      <a href="../assets/explainers/07-lead-me-to-the-real-explained/explainer-4k.mp4?v=1" download>⬇ 4K master</a> ·
+      <a href="../assets/explainers/07-lead-me-to-the-real-explained/poster.png?v=1" download>poster</a></p>
+      <button class="copycap" id="copy-exp7">📋 copy post caption</button>
+    </div>
+  </div>
 </section>
 
 <div class="grid">
@@ -489,6 +505,15 @@
     navigator.clipboard.writeText(EXP6_CAPTION).then(() => {
       exp6Btn.textContent = '✓ caption copied';
       setTimeout(() => (exp6Btn.textContent = '📋 copy post caption'), 1600);
+    });
+  });
+
+  const EXP7_CAPTION = `The 3,000-year-old prayer that never asks for more.\n\nFrom the unreal, lead me to the real. From darkness, to light. From death, to immortality. Notice what it never asks for: more.\n\nThe prayer never claims arrival — only direction. Ask only for the next true step.\n\n— Bṛhadāraṇyaka Upaniṣad 1.3.28\n\n#LeadMeToTheReal #Prayer #Brhadaranyaka #Vedanta #Upanishad #Peace #Direction #AncientWisdom #SanatanaDharma #MorningRitual #SpiritualWisdom #TheThroneOfWisdom`;
+  const exp7Btn = document.getElementById('copy-exp7');
+  if (exp7Btn) exp7Btn.addEventListener('click', () => {
+    navigator.clipboard.writeText(EXP7_CAPTION).then(() => {
+      exp7Btn.textContent = '✓ caption copied';
+      setTimeout(() => (exp7Btn.textContent = '📋 copy post caption'), 1600);
     });
   });
 </script>
