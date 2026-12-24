@@ -199,6 +199,22 @@
       <button class="copycap" id="copy-exp9">📋 copy post caption</button>
     </div>
   </div>
+
+  <div class="feature" style="margin-top:32px">
+    <video src="../assets/explainers/10-arise-awake-explained/explainer-1080.mp4?v=1" poster="../assets/explainers/10-arise-awake-explained/poster.png?v=1" controls playsinline preload="metadata"></video>
+    <div class="feature-info">
+      <span class="chip gold">Gold · Voiceover</span>
+      <h3>Arise, Awake — 39.8 s</h3>
+      <p class="lines">This is the oldest wake-up call in history.<br>
+      Arise. Awake. And learn from the wise. The day is not a rehearsal.<br>
+      <em>Stop sleeping through the life that is already yours.</em></p>
+      <p class="src">— Kaṭha Upaniṣad 1.3.14 · calm Indian narration over an ambient pad, every word burnt in</p>
+      <p class="meta"><a href="../assets/explainers/10-arise-awake-explained/explainer-1080.mp4?v=1" download>⬇ 1080 × 1920 (post this)</a> ·
+      <a href="../assets/explainers/10-arise-awake-explained/explainer-4k.mp4?v=1" download>⬇ 4K master</a> ·
+      <a href="../assets/explainers/10-arise-awake-explained/poster.png?v=1" download>poster</a></p>
+      <button class="copycap" id="copy-exp10">📋 copy post caption</button>
+    </div>
+  </div>
 </section>
 
 <div class="grid">
@@ -564,6 +580,15 @@
     navigator.clipboard.writeText(EXP9_CAPTION).then(() => {
       exp9Btn.textContent = '✓ caption copied';
       setTimeout(() => (exp9Btn.textContent = '📋 copy post caption'), 1600);
+    });
+  });
+
+  const EXP10_CAPTION = `The oldest wake-up call in history.\n\nArise. Awake. And learn from the wise.\n\nThe day is not a rehearsal. Stop sleeping through the life that is already yours.\n\n— Kaṭha Upaniṣad 1.3.14\n\n#AriseAwake #WakeUpCall #KathaUpanishad #Vedanta #Upanishad #Motivation #Discipline #AncientWisdom #SanatanaDharma #Jagrata #SpiritualWisdom #TheThroneOfWisdom`;
+  const exp10Btn = document.getElementById('copy-exp10');
+  if (exp10Btn) exp10Btn.addEventListener('click', () => {
+    navigator.clipboard.writeText(EXP10_CAPTION).then(() => {
+      exp10Btn.textContent = '✓ caption copied';
+      setTimeout(() => (exp10Btn.textContent = '📋 copy post caption'), 1600);
     });
   });
 </script>
