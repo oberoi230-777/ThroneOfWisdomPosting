@@ -215,6 +215,22 @@
       <button class="copycap" id="copy-exp10">📋 copy post caption</button>
     </div>
   </div>
+
+  <div class="feature" style="margin-top:32px">
+    <video src="../assets/explainers/11-the-tiny-seed-explained/explainer-1080.mp4?v=1" poster="../assets/explainers/11-the-tiny-seed-explained/poster.png?v=1" controls playsinline preload="metadata"></video>
+    <div class="feature-info">
+      <span class="chip gold">Gold · Voiceover</span>
+      <h3>The Tiny Seed — 44.3 s</h3>
+      <p class="lines">Break open the smallest seed you own.<br>
+      A father gives his son a banyan seed. Break it.<br>
+      <em>Yet the whole tree is already folded inside.</em></p>
+      <p class="src">— Chāndogya Upaniṣad 6.12 · calm Indian narration over an ambient pad, every word burnt in</p>
+      <p class="meta"><a href="../assets/explainers/11-the-tiny-seed-explained/explainer-1080.mp4?v=1" download>⬇ 1080 × 1920 (post this)</a> ·
+      <a href="../assets/explainers/11-the-tiny-seed-explained/explainer-4k.mp4?v=1" download>⬇ 4K master</a> ·
+      <a href="../assets/explainers/11-the-tiny-seed-explained/poster.png?v=1" download>poster</a></p>
+      <button class="copycap" id="copy-exp11">📋 copy post caption</button>
+    </div>
+  </div>
 </section>
 
 <div class="grid">
@@ -589,6 +605,15 @@
     navigator.clipboard.writeText(EXP10_CAPTION).then(() => {
       exp10Btn.textContent = '✓ caption copied';
       setTimeout(() => (exp10Btn.textContent = '📋 copy post caption'), 1600);
+    });
+  });
+
+  const EXP11_CAPTION = `The smallest seed holds the whole tree.\n\nThe father shows his son a speck and says the whole forest is already inside it. Beginnings look like nothing from the inside.\n\nTrust the invisible part. Water it with one small action today.\n\n— Chāndogya Upaniṣad 6.12\n\n#TheTinySeed #NewBeginnings #ChandogyaUpanishad #Potential #TrustTheProcess #Upanishad #Vedanta #SanatanaDharma #AncientWisdom #SpiritualWisdom #TheThroneOfWisdom`;
+  const exp11Btn = document.getElementById('copy-exp11');
+  if (exp11Btn) exp11Btn.addEventListener('click', () => {
+    navigator.clipboard.writeText(EXP11_CAPTION).then(() => {
+      exp11Btn.textContent = '✓ caption copied';
+      setTimeout(() => (exp11Btn.textContent = '📋 copy post caption'), 1600);
     });
   });
 </script>
