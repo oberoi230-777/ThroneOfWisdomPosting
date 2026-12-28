@@ -231,6 +231,22 @@
       <button class="copycap" id="copy-exp11">📋 copy post caption</button>
     </div>
   </div>
+
+  <div class="feature" style="margin-top:32px">
+    <video src="../assets/explainers/12-hold-the-world-lightly-explained/explainer-1080.mp4?v=1" poster="../assets/explainers/12-hold-the-world-lightly-explained/poster.png?v=1" controls playsinline preload="metadata"></video>
+    <div class="feature-info">
+      <span class="chip purple">Purple · Voiceover</span>
+      <h3>Hold the World Lightly — 44.5 s</h3>
+      <p class="lines">You can live in the world without being owned by it.<br>
+      Enjoy through renunciation. Hold things like water, not a fist.<br>
+      <em>Everything you hold is on loan.</em></p>
+      <p class="src">— Īśā Upaniṣad 1 · calm Indian narration over an ambient pad, every word burnt in</p>
+      <p class="meta"><a href="../assets/explainers/12-hold-the-world-lightly-explained/explainer-1080.mp4?v=1" download>⬇ 1080 × 1920 (post this)</a> ·
+      <a href="../assets/explainers/12-hold-the-world-lightly-explained/explainer-4k.mp4?v=1" download>⬇ 4K master</a> ·
+      <a href="../assets/explainers/12-hold-the-world-lightly-explained/poster.png?v=1" download>poster</a></p>
+      <button class="copycap" id="copy-exp12">📋 copy post caption</button>
+    </div>
+  </div>
 </section>
 
 <div class="grid">
@@ -614,6 +630,15 @@
     navigator.clipboard.writeText(EXP11_CAPTION).then(() => {
       exp11Btn.textContent = '✓ caption copied';
       setTimeout(() => (exp11Btn.textContent = '📋 copy post caption'), 1600);
+    });
+  });
+
+  const EXP12_CAPTION = `The whole world is pervaded — so live in it, lightly.\n\nEnjoy through renunciation. Hold things like water, not like a fist. Everything you hold is on loan: the years, the roles, the people you love are guests, not possessions.\n\nRenunciation here is warmth, not coldness. Loosen one grip today.\n\n— Īśā Upaniṣad 1\n\n#HoldTheWorldLightly #LettingGo #NonAttachment #IshaUpanishad #Upanishad #Vedanta #MindfulLiving #SanatanaDharma #AncientWisdom #SpiritualWisdom #TheThroneOfWisdom`;
+  const exp12Btn = document.getElementById('copy-exp12');
+  if (exp12Btn) exp12Btn.addEventListener('click', () => {
+    navigator.clipboard.writeText(EXP12_CAPTION).then(() => {
+      exp12Btn.textContent = '✓ caption copied';
+      setTimeout(() => (exp12Btn.textContent = '📋 copy post caption'), 1600);
     });
   });
 </script>
