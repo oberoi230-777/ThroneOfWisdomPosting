@@ -16,6 +16,18 @@ text + calm narration exactly as in the present explainers. This keeps text
 
 ## 1. MASTER PROMPT v2 — flow-field particles ("bend & slip")
 
+> **Correction (v3, Dec 2026):** an earlier version of this section analysed
+> thumbnails of *Beneath The Seventh* (same artist, different piece) and
+> modelled the look as a particle simulation. *Grasping the Void* itself
+> (Steam workshop 3754093226) is a **"12 frames digitally hand-drawn
+> animation"** — the marks are redrawn each frame ("boiling" contours)
+> while forms bend/slip; they are not simulated/respawned particles.
+> For video-AI prompts, ask for *hand-drawn boiling-line frame-by-frame
+> animation*, fine stipple strands staying attached to contours, slow
+> bending warp — not a chaotic particle system. Our code renderer v3
+> (`tools/build_flow12_v3.py`) follows this: crisp drawn base + smooth
+> travelling warp stepped at 12fps + thin detach-streams only.
+>
 **Reference:** *Grasping the Void* (YUDHO, series D1RTYPXLS, piece 105) —
 tagline "Realities bend & slip". Use it as a **style/motion reference image**
 in your video tool if it supports references; match its particle behaviour,
