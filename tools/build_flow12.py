@@ -113,7 +113,7 @@ class FlowParticles:
         self.n = len(self.home_x)
         self.x = self.home_x.copy(); self.y = self.home_y.copy()
         self.phase = rng.uniform(0, 2 * np.pi, self.n).astype(np.float32)
-        self.life = rng.uniform(2.5, 6.0, self.n).astype(np.float32)
+        self.life = rng.uniform(1.4, 3.2, self.n).astype(np.float32)
         self.age = rng.uniform(0, 1, self.n).astype(np.float32) * self.life
         self.canvas = np.zeros((H * W, 3), np.float32)
         self.t = 0.0
@@ -127,16 +127,16 @@ class FlowParticles:
         spring = np.where(frac < 0.70, 0.20,
                           0.20 * np.clip(1 - (frac - 0.70) / 0.30, 0, 1) ** 2).astype(np.float32)
         # wind flow-field (down-right stream + curl-ish undulation)
-        vx = 0.55 + 0.35 * np.sin(0.011 * self.y + tb * 1.8 + 0.004 * self.x) \
-            + 0.20 * np.sin(0.006 * self.x - tb * 1.2 + self.phase * 0.15)
-        vy = 0.30 + 0.35 * np.cos(0.009 * self.x + tb * 1.5) \
-            + 0.18 * np.sin(0.013 * self.y - tb * 1.1)
+        vx = 1.90 + 1.00 * np.sin(0.011 * self.y + tb * 3.4 + 0.004 * self.x) \
+            + 0.55 * np.sin(0.006 * self.x - tb * 2.6 + self.phase * 0.15)
+        vy = 1.00 + 0.90 * np.cos(0.009 * self.x + tb * 3.0) \
+            + 0.50 * np.sin(0.013 * self.y - tb * 2.2)
         # fingertip burst: outward from the star point
-        vx = vx * (1 - self.star_w) + (self.out_x * 1.7 + vx * 0.3) * self.star_w
-        vy = vy * (1 - self.star_w) + (self.out_y * 1.7 + vy * 0.3) * self.star_w
+        vx = vx * (1 - self.star_w) + (self.out_x * 3.2 + vx * 0.3) * self.star_w
+        vy = vy * (1 - self.star_w) + (self.out_y * 3.2 + vy * 0.3) * self.star_w
         # detached particles accelerate away on the wind
         det = np.clip((frac - 0.70) / 0.30, 0, 1).astype(np.float32)
-        vx *= (1 + 1.2 * det); vy *= (1 + 1.2 * det)
+        vx *= (1 + 1.8 * det); vy *= (1 + 1.8 * det)
         self.x += vx + (self.home_x - self.x) * spring
         self.y += vy + (self.home_y - self.y) * spring
         # respawn at home
@@ -144,12 +144,12 @@ class FlowParticles:
         if dead.any():
             self.x[dead] = self.home_x[dead]; self.y[dead] = self.home_y[dead]
             self.age[dead] = 0
-            self.life[dead] = self.rng.uniform(2.5, 6.0, int(dead.sum()))
+            self.life[dead] = self.rng.uniform(1.4, 3.2, int(dead.sum()))
             frac = self.age / self.life
         # render: boiling jitter (12fps) + fade in/out + decay trails
         jx = 0.9 * np.sin(tb * 3.1 + self.phase * 3.0)
         jy = 0.9 * np.cos(tb * 2.7 + self.phase * 2.0)
-        fade_in = np.clip(self.age / 0.45, 0, 1)
+        fade_in = np.clip(self.age / 0.30, 0, 1)
         fade_out = np.where(frac < 0.75, 1.0, np.clip(1 - (frac - 0.75) / 0.25, 0, 1))
         flick = 0.72 + 0.28 * np.sin(tb * 9.0 + self.phase * 5.0)
         alpha = (fade_in * fade_out * flick).astype(np.float32)
@@ -157,7 +157,7 @@ class FlowParticles:
         ry = np.clip((self.y + jy).astype(np.int32), 0, H - 2)
         base = ry * W + rx
         vals = (self.colour * (alpha * 230.0)[:, None]).astype(np.float32)
-        self.canvas *= 0.90
+        self.canvas *= 0.86
         np.add.at(self.canvas, base, vals)
         np.add.at(self.canvas, base + 1, vals * 0.55)
         np.add.at(self.canvas, base + W, vals * 0.55)
