@@ -14,60 +14,93 @@ text + calm narration exactly as in the present explainers. This keeps text
 
 ---
 
-## 1. MASTER PROMPT — one continuous 40–45 s video
+## 1. MASTER PROMPT v2 — flow-field particles ("bend & slip")
+
+**Reference:** *Grasping the Void* (YUDHO, series D1RTYPXLS, piece 105) —
+tagline "Realities bend & slip". Use it as a **style/motion reference image**
+in your video tool if it supports references; match its particle behaviour,
+not its subject. Our Reel-12 test frame in this look:
+`assets/explainers/art/12-flow-test.png` (use it as the image-to-video
+first frame for Reel 12).
+
+|  | Our current particles | Piece 105 look (v2 target) |
+|---|---|---|
+| Particle shape | Neat round stipple dots in an engraved illustration | Short **streaks / dashes / pixels** clustered along the form |
+| What particles do | Separate ambient dust drifting up *over* a static image | Particles **are** the subject — a living river temporarily holding a shape |
+| Motion | Subject frozen; only camera zoom + dust | Strong **wind flow-field**: streams flow along the body like hair/cloth, contours **bend, slip and warp**, subtle hand-drawn "boiling" redraw every 2 frames |
+| Edges | Clean engraved outlines | Edges **fray** — particles detach, trail away, dissolve; density falls from a bright core to sparse wisps |
+| Composition | Centred, symmetrical | **Diagonal, off-centre**, vast pure-black negative space, sparse stray streaks |
+| Focal point | Soft glowing sphere/object | One intense **star-burst** at the point of contact (fingertips grasping the void) |
+| Colour | Purple/gold stipple ramp | Keep ours: one luminous hue only, saturated particles on pure black, harsh contrast, no soft airbrush gradients |
 
 Use this when your tool supports a long / storyboard / extended generation
 (Veo 3.1, Sora 2, Runway Gen-4 long takes, Kling extend). Copy-paste as-is.
 The bracketed parts are the only things you change per reel.
 
 ```text
-Create a single continuous 44-second vertical 9:16 cinematic video, 24 fps,
-in fine-etch stipple particle animation style: thousands of tiny luminous
-dots and one-pixel engraved lines on a pure black background, one luminous
-hue only — [PURPLE: deep violet to lavender to pale lilac / GOLD: deep amber
-to warm gold to pale gold] — never mixed with any other colour.
+Create a single continuous 44-second vertical 9:16 video, 24 fps, in
+particle flow-field animation: the subject is formed entirely by thousands
+of tiny elongated glowing streak-particles — short dashes and pixels,
+NOT round dots — streaming continuously along invisible wind currents
+that follow the contours of the form, like hair and cloth blown sideways
+in a strong steady wind. One luminous hue only on a pure black void —
+[PURPLE: deep violet to lavender to pale lilac / GOLD: deep amber to warm
+gold to pale gold] — never mixed with any other colour. No solid surfaces
+anywhere: no solid skin, no solid cloth, no smooth gradients, no soft
+smoke or nebula. Density falls off from the core: a bright dense cluster
+of particles at the focal point, thinning into frayed wispy trails at the
+edges, individual particles constantly detaching, streaming away and
+dissolving while new particles gather to reform the shape — the subject
+is a living river of particles temporarily holding a form, never frozen.
 
-IMPORTANT MOTION RULE: this must NOT be a static image with a slow zoom, and
-NOT a slideshow. The subject itself must move continuously for the entire
-video. One unbroken shot, no cuts, no scene changes. Forms seamlessly morph
-and dissolve into the next form while the camera makes one extremely slow,
-smooth push-in for the whole 44 seconds. All motion follows one slow
-breathing rhythm: particles continuously drift upward and dissolve into
-stars, soft concentric ripples of light pulse outward every 4 seconds,
-everything gently sways and shimmers like it's alive, easing in and out
-with a smooth sine-wave rhythm, never stopping, never jerking.
+IMPORTANT MOTION RULE: this must NOT be a static image with a slow zoom,
+and NOT a slideshow. One unbroken shot, no cuts. Reality bends and slips:
+the whole form slowly warps, stretches and wobbles with a subtle
+hand-drawn boiling-line effect, contours redrawn slightly differently
+every two frames, while particle streams flow constantly along it in one
+direction. Camera is almost locked off, one extremely slow push-in only.
+Diagonal off-centre composition with vast empty black negative space and
+a few sparse stray streaks drifting in the background void.
 
-STORY ARC — [SUBJECT, e.g. two engraved stipple hands cupped beneath a
-glowing sphere of water and leaves]:
-0–10s: calm beginning. The hands hold the sphere of flowing light and
-drifting leaves; leaves swirl slowly upward inside it, ripples pulse out.
-10–18s: tension. The fingers slowly close into a fist around the leaves;
-the light pulses faster, particles strain upward like sparks.
-18–26s: release. The fist very slowly opens; a stream of leaves and water
-light pours upward out of the palm, swirling in a continuous spiral.
-26–36s: dissolving. The rising leaves dissolve one by one into stars,
-stars gathering into a vast pervading sphere of light around the open hand.
-36–44s: peace. Everything settles into stillness with only breathing
-motion — gentle ripples, slow rising sparkles — the world resting lightly
-in an open palm, exactly as it began, ready to loop.
+STORY ARC — [SUBJECT entering diagonally from one edge, e.g. large hands
+and robe sleeves streaming in from the lower-left, fingertips grasping a
+small intense star-burst of light at centre-left]:
+0–10s: the dense particle form holds its shape around the star-burst;
+streams flow backward along fingers and sleeves like wind-blown cloth,
+edges fraying, form gently bending and slipping.
+10–18s: tension. Fingers slowly curl tighter around the light; the
+streaming speeds up, the whole form warps more strongly, the star-burst
+pulses brighter with sharp rays.
+18–26s: release. The fingers slowly open; long trails of particles detach
+from the fingertips and stream upward and outward, becoming leaves and
+stars carried on the wind.
+26–36s: dissolving. The sleeve trails unravel into flowing streams; the
+remaining particles gather into a loose sphere of starlight around the
+star-burst while the hand's outline grows thin and wispy.
+36–44s: peace and loop. Only breathing motion remains — slow streams,
+a gentle boiling wobble, the star-burst pulsing softly — and the scattered
+particles begin regathering toward the original form, ending exactly
+where the video began so it loops seamlessly.
 
-Anatomy stays correct and calm; hands move only slightly and slowly at the
-frame edges so the stipple engraving hides detail. Leave the centre of the
-frame dark and calm with empty negative space. Pure black background stays
-pure black throughout. Meditative, devotional, poetic mood. No text, no
-letters, no numbers, no subtitles, no watermark, no logo anywhere.
-Ultra-detailed stipple texture, crisp one-pixel marks, soft glow, cinematic.
+Anatomy stays correct and calm; the form enters from the frame edge so
+wrists/sleeves can dissolve into trails and hide detail. Keep the
+upper-right of the frame vast, dark and empty for text later. Pure black
+background stays pure black throughout. Stark high contrast, grainy
+pixel-particle texture, meditative devotional mood. No text, no letters,
+no numbers, no subtitles, no watermark, no logo anywhere.
 ```
 
 ### Negative prompt (paste into "Negative" / "Avoid" if your tool has one)
 
 ```text
 static image, slideshow, still photo, Ken Burns zoom, pan across a picture,
-hard cuts, jump cuts, scene change, flickering, jitter, shaking camera,
-fast motion, chaotic storm, morphing melt, distorted hands, extra fingers,
-extra limbs, colour change, rainbow, multicolour, bright background, text,
-letters, words, typography, subtitles, watermark, logo, cartoon, 3D render,
-photorealistic, blurry, low detail, loop pop
+solid surfaces, solid skin, solid cloth, smooth gradients, airbrushed,
+soft smoke, nebula clouds, round bokeh dots only, centred symmetrical
+composition, hard cuts, jump cuts, scene change, flickering, jitter,
+shaking camera, fast motion, chaotic storm, morphing melt, distorted
+hands, extra fingers, extra limbs, colour change, rainbow, multicolour,
+bright background, text, letters, words, typography, subtitles, watermark,
+logo, cartoon, 3D render, photorealistic, blurry, low detail, loop pop
 ```
 
 ### Settings checklist
@@ -95,18 +128,27 @@ Transitions are morphs, never cuts.
 **Universal clip template** — replace the brackets:
 
 ```text
-9:16 vertical video, fine stipple engraving of tiny luminous dots on pure
-black, one hue only ([COLOUR]). Continuation of the previous clip: same
-subject, same framing, camera continues its slow push-in, seamless motion,
-no cut. [THIS CLIP'S ACTION — one slow movement only]. Motion is continuous
-and rhythmic: particles drift upward, soft light ripples pulse outward,
-forms shimmer and breathe, smooth sine easing, never freezes. Centre of
-frame stays dark and empty. No text, no watermark. Calm, meditative.
+9:16 vertical video, particle flow-field animation on a pure black void:
+the subject is formed by thousands of tiny elongated glowing streak-
+particles ([COLOUR] hue only) streaming continuously along wind currents
+following its contours, like hair and cloth blown sideways. No solid
+surfaces, no round dots. Continuation of the previous clip: same subject,
+same diagonal framing, same seed, camera almost locked with a barely
+perceptible push-in, seamless motion, no cut. The form bends and slips
+with a subtle hand-drawn boiling wobble; edges fray as particles detach,
+stream away and dissolve, reforming the shape. [THIS CLIP'S ACTION — one
+slow movement only]. Upper frame stays vast, dark and empty. No text,
+no watermark. Calm, meditative, stark contrast.
 ```
 
 ### Worked example — Reel 12 "Hold the World Lightly" (purple, Īśā 1)
 
 Generate in order; each clip starts from the previous clip's last frame.
+*(v2 note: perform these beats with the flow-field language of the template
+above — streak-particles streaming along the form, bending/slipping,
+fraying edges — rather than the older "sphere of leaves swirling inside"
+wording; the beats and timings are unchanged. Best Clip-1 first frame:
+`assets/explainers/art/12-flow-test.png`.)*
 
 ```text
 CLIP 1 (0–5s) — Calm hold
@@ -171,14 +213,34 @@ upload any existing art from `assets/explainers/art/` and use this short
 motion prompt. It animates the engraving itself instead of moving the camera:
 
 ```text
-Animate this stipple engraving so it lives: the tiny dots detach and drift
-slowly upward like dust in light, engraved lines gently shimmer and breathe,
-soft ripples of light pulse outward from the centre every 4 seconds, leaves
-/ water / stars flow continuously in one smooth rhythm. Subject moves only
-subtly and slowly; camera almost locked off with a barely perceptible slow
-push-in. Pure black background, one hue only, seamless loop, calm and
-meditative. No text, no watermark, no camera shake, no scene change.
+Animate this particle image so it lives: the streak-particles stream
+continuously along the form like wind-blown hair and cloth, flowing in
+one constant direction; the whole form slowly bends, warps and slips
+with a subtle hand-drawn boiling wobble (contours redrawn slightly every
+2 frames); edges fray as particles detach, trail away and dissolve, then
+regather to reform the shape. Density stays brightest at the focal point
+and thins into wispy trails toward the edges. Camera almost locked off,
+barely perceptible push-in. Pure black void, one hue only, seamless loop,
+calm and meditative. No solidified surfaces, no text, no watermark,
+no camera shake, no scene change.
 ```
+
+**Short version (character-limited tools — Veo/Kling image-to-video):**
+
+```text
+Living particle flow-field: thousands of tiny glowing streak-particles
+stream along the form like wind-blown hair/cloth in one constant
+direction, the form slowly bending, slipping and warping with a subtle
+hand-drawn boiling wobble; edges fray as particles detach, trail off and
+dissolve, then regather. Bright dense core at the focal point thinning
+to sparse wisps, pure black void, one hue only [purple/gold], harsh
+contrast, camera locked with a very slow push-in, seamless loop, no text.
+```
+
+**Best first frame for Reel 12:** `assets/explainers/art/12-flow-test.png`
+— hands streaming in from lower-left around a star-burst. Suggested
+image-to-video action line for it: "…fingers slowly open, releasing
+long trails of particles that stream up-right and dissolve into stars…"
 
 Per-image action line to swap in (middle sentence):
 
@@ -243,3 +305,7 @@ use the 10 scene lines in each `tools/build_explainerNN.py`.
 | Colours drift / go rainbow | "one luminous hue only ([COLOUR] ramp stated), pure black stays black" |
 | Garbled words appear | "no text, no letters, no watermark" — add text after generation |
 | Motion stops between clips | Use previous last-frame + same seed; "continuation, seamless" |
+| Looks like neat dot engraving again | "tiny elongated streak-particles, short dashes, NOT round dots; no solid surfaces" |
+| Too soft / smoky / glowing nebula | "harsh contrast, grainy pixels, no soft gradients, no smoke; density falls from bright core to wisps" |
+| Form is frozen, only dust moves | "particles ARE the subject; streams flow along the form; form bends, slips and warps; edges fray and reform" |
+| Too centred / symmetrical | "diagonal composition entering from lower-left edge, vast empty black space upper-right" |
