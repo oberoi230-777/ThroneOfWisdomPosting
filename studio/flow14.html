@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reel 14 — The Sound of Everything · FLOW v3</title>
+<style>
+  body { margin:0; background:#050508; color:#f3eee3; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; }
+  main { max-width:880px; margin:0 auto; padding:28px 18px 60px; }
+  h1 { font-size:26px; margin:6px 0 4px; }
+  h2 { font-size:19px; margin:34px 0 10px; color:#cdb8ff; }
+  p.sub { color:#b9b2a4; margin:0 0 18px; line-height:1.5; }
+  video { width:min(420px,100%); display:block; margin:0 auto; border-radius:14px; background:#000; box-shadow:0 12px 48px rgba(140,100,255,.25); }
+  .links { text-align:center; margin:16px 0 4px; line-height:2; }
+  .links a { color:#cdb8ff; margin:0 8px; }
+  pre { background:#0d0d14; border:1px solid #2a2438; border-radius:12px; padding:16px; overflow:auto; max-height:70vh; font-size:12.5px; line-height:1.55; white-space:pre-wrap; }
+  button { background:#3b2a63; color:#fff; border:0; border-radius:9px; padding:9px 16px; font-size:14px; cursor:pointer; }
+  button:hover { background:#4c3680; }
+  .row { display:flex; gap:10px; align-items:center; margin:8px 0 0; }
+</style>
+</head>
+<body>
+<main>
+  <h1>14 — The Sound of Everything · FLOW v3</h1>
+  <p class="sub">Hand-drawn bend &amp; slip method (12 fps stepped warp on the drawn
+  stipple image + thin detach-streams). 43.7 s · 1080×1920 · Māṇḍūkya Upaniṣad 1 ·
+  simplified explanation — every caption synced to the narration.</p>
+
+  <video src="../assets/explainers/14-the-sound-of-everything-flow/explainer-1080.mp4?v=1"
+         poster="../assets/explainers/14-the-sound-of-everything-flow/poster.png?v=1"
+         controls playsinline preload="metadata"></video>
+
+  <p class="links">
+    <a href="../assets/explainers/14-the-sound-of-everything-flow/explainer-1080.mp4?v=1" download>⬇ Reel 14 v3 (1080×1920)</a> ·
+    <a href="../assets/explainers/14-the-sound-of-everything-flow/poster.png?v=1" download>⬇ Poster</a> ·
+    <a href="../content/video-ai-prompts.md" download>⬇ Prompt pack (.md)</a> ·
+    <a href="reels.html">Full gallery</a>
+  </p>
+
+  <h2>The method prompt pack (video-ai-prompts.md — v3 corrected)</h2>
+  <div class="row"><button id="copyBtn" type="button">📋 Copy prompt pack</button><span id="copyMsg"></span></div>
+  <pre id="promptText">Loading prompt…</pre>
+</main>
+<script>
+  const pre = document.getElementById('promptText');
+  let promptFull = '';
+  fetch('../content/video-ai-prompts.md').then(r => r.text()).then(t => {
+    promptFull = t; pre.textContent = t;
+  }).catch(() => { pre.textContent = 'Prompt file: content/video-ai-prompts.md in the repo.'; });
+  document.getElementById('copyBtn').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(promptFull); document.getElementById('copyMsg').textContent = '✓ copied'; }
+    catch (e) { document.getElementById('copyMsg').textContent = 'copy failed — select the text above'; }
+  });
+</script>
+</body>
+</html>

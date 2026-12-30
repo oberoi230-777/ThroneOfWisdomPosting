@@ -277,6 +277,22 @@
       <button class="copycap" id="copy-exp13">📋 copy post caption</button>
     </div>
   </div>
+
+  <div class="feature" style="margin-top:32px">
+    <video src="../assets/explainers/14-the-sound-of-everything-flow/explainer-1080.mp4?v=1" poster="../assets/explainers/14-the-sound-of-everything-flow/poster.png?v=1" controls playsinline preload="metadata"></video>
+    <div class="feature-info">
+      <span class="chip gold">Gold · Flow v3 · Simplified</span>
+      <h3>The Sound of Everything — FLOW version · 43.7 s</h3>
+      <p class="lines">You have never heard silence without one sound.<br>
+      OM. This syllable is all this.<br>
+      <em>Listen to what remains when sound ends.</em></p>
+      <p class="src">— Māṇḍūkya Upaniṣad 1–2 · simple words, captions synced to narration</p>
+      <p class="meta"><a href="../assets/explainers/14-the-sound-of-everything-flow/explainer-1080.mp4?v=1" download>⬇ 1080 × 1920 flow reel</a> ·
+      <a href="../assets/explainers/14-the-sound-of-everything-flow/poster.png?v=1" download>poster</a> ·
+      <a href="flow14.html">dedicated page</a></p>
+      <button class="copycap" id="copy-exp14">📋 copy post caption</button>
+    </div>
+  </div>
 </section>
 
 <div class="grid">
@@ -678,6 +694,15 @@
     navigator.clipboard.writeText(EXP13_CAPTION).then(() => {
       exp13Btn.textContent = '✓ caption copied';
       setTimeout(() => (exp13Btn.textContent = '📋 copy post caption'), 1600);
+    });
+  });
+
+  const EXP14_CAPTION = `You have never heard silence without one sound.\n\nOM. This syllable is all this. What was, what is, what shall be — all is the syllable OM.\n\nNot a magic word. An instruction to listen. Say it once, slowly, then listen to what remains when the sound ends. That remainder is the door.\n\n— Māṇḍūkya Upaniṣad 1–2\n\n#Om #TheSoundOfEverything #MandukyaUpanishad #Mantra #Meditation #Upanishad #Vedanta #SacredSound #SanatanaDharma #AncientWisdom #SpiritualWisdom #TheThroneOfWisdom`;
+  const exp14Btn = document.getElementById('copy-exp14');
+  if (exp14Btn) exp14Btn.addEventListener('click', () => {
+    navigator.clipboard.writeText(EXP14_CAPTION).then(() => {
+      exp14Btn.textContent = '✓ caption copied';
+      setTimeout(() => (exp14Btn.textContent = '📋 copy post caption'), 1600);
     });
   });
 </script>
