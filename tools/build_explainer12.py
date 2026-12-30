@@ -31,8 +31,8 @@ VOICE = OUT / "voice"
 
 W, H = 2160, 3840
 FPS = 25
-GAP = 0.4
-LEAD = 0.25
+GAP = 0.45
+LEAD = 0.35
 END_HOLD = 1.2
 XFADE = 0.55
 
@@ -156,6 +156,25 @@ def measure_mp3(path):
     return int(m.group(1)) * 3600 + int(m.group(2)) * 60 + float(m.group(3))
 
 
+def trimmed_voice_files():
+    """Decode each seg and trim leading/trailing silence (exact sync)."""
+    d = OUT / "voice-trimmed"; d.mkdir(parents=True, exist_ok=True)
+    files = []
+    for i in range(1, 11):
+        out = d / f"seg-{i}.wav"
+        subprocess.run([FFMPEG, "-y", "-i", str(VOICE / f"seg-{i}.mp3"), "-af",
+                        "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.05,"
+                        "areverse,silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.05,areverse",
+                        "-ar", "44100", "-ac", "2", str(out)], check=True, capture_output=True)
+        files.append(out)
+    return files
+
+
+def wav_dur(path):
+    with wave.open(str(path)) as w:
+        return w.getnframes() / w.getframerate()
+
+
 def build_pad(seconds, path):
     sr = 44100
     t = np.arange(int(seconds * sr)) / sr
@@ -179,7 +198,9 @@ def main():
     ap.add_argument("--quality", default="26")
     args = ap.parse_args()
 
-    durs = [measure_mp3(VOICE / f"seg-{i}.mp3") for i in range(1, 11)]
+    voice_files = trimmed_voice_files()
+    durs = [wav_dur(f) for f in voice_files]
+    print("trimmed durations:", [f"{d:.2f}" for d in durs], flush=True)
     bounds = [0.0]
     for i, d in enumerate(durs):
         hold = END_HOLD if i == 9 else GAP
@@ -217,50 +238,53 @@ def main():
             S("\u012c\u015b\u0101 Upani\u1e63ad 1", 1810)]},
         {"bg": "leaves", "z": (1.02, 1.10), "bias": 0.5, "fx": "pulse", "text": [
             K("THE OPENING"),
+            M("The \u012c\u015b\u0101 Upani\u1e63ad opens", 1420, size=96),
+            M("with a strange, generous line.", 1580, fill=HUE, size=96),
+            S("the first verse", 1810)]},
+        {"bg": "fist", "z": (1.04, 1.00), "bias": 0.5, "fx": "halo", "text": [
+            K("THE FIRST LINE"),
             M("The whole world is pervaded.", 1420),
             M("So live in it.", 1580, fill=HUE),
-            S("a strange, generous line", 1810)]},
-        {"bg": "fist", "z": (1.04, 1.00), "bias": 0.5, "fx": "halo", "text": [
+            S("live in it, lightly", 1810)]},
+        {"bg": "openhand", "z": (1.00, 1.06), "bias": 0.45, "fx": "rings", "text": [
             K("THE INSTRUCTION"),
             M("Enjoy through renunciation.", 1420),
             M("Do not covet what is anyone's.", 1580, fill=HUE),
             S("the Isha Upanishad, verse one", 1810)]},
-        {"bg": "openhand", "z": (1.00, 1.06), "bias": 0.45, "fx": "rings", "text": [
+        {"bg": "hands", "z": (1.06, 1.00), "bias": 0.5, "fx": None, "text": [
             K("THE MEANING"),
             M("It is not telling you to leave.", 1420),
             M("It is telling you how to stay.", 1580, fill=HUE),
             S("participate fully, hold loosely", 1810)]},
-        {"bg": "hands", "z": (1.06, 1.00), "bias": 0.5, "fx": None, "text": [
+        {"bg": "leaves", "z": (1.02, 1.05), "bias": 0.5, "fx": "pulse", "text": [
             K("THE IMAGE"),
             M("Hold things like water,", 1420),
             M("not like a fist.", 1580, fill=HUE),
-            S("everything you hold is on loan", 1810)]},
-        {"bg": "leaves", "z": (1.02, 1.05), "bias": 0.5, "fx": "pulse", "text": [
-            K("THE TRUTH"),
-            M("The years, the roles,", 1420, size=104),
-            M("the people you love.", 1580, fill=HUE, size=104),
-            S("they are guests, not possessions", 1810)]},
+            S("like water in an open hand", 1810)]},
         {"bg": "fist", "z": (1.08, 1.02), "bias": 0.45, "fx": "halo", "text": [
-            K("THE SHAPE OF IT"),
-            M("Renunciation here is warmth,\nnot coldness.", 1420, lh=200, size=120),
-            S("you enjoy more by strangling less", 1810)]},
+            K("THE TRUTH"),
+            M("Everything you hold is on loan.", 1400, size=92),
+            M("The years, the roles,", 1540, fill=HUE, size=92),
+            M("the people you love.", 1680, fill=HUE, size=92),
+            S("on loan \u2014 not owned", 1920)]},
         {"bg": "openhand", "z": (1.16, 1.00), "bias": 0.5, "fx": None, "text": [
-            M("“The Lord pervades all this.", 1300, lh=160, size=110),
+            M("\u201cThe Lord pervades all this.", 1300, lh=160, size=110),
             M("Enjoy through renunciation.", 1460, lh=160, size=110),
-            M("Do not covet what is anyone's.”", 1620, lh=160, size=110, fill=HUE),
-            S("— \u012c\u015b\u0101 Upani\u1e63ad 1", 1820)]},
+            M("Do not covet what is anyone's.\u201d", 1620, lh=160, size=110, fill=HUE),
+            S("\u2014 \u012c\u015b\u0101 Upani\u1e63ad 1", 1820)]},
         {"bg": "openhand", "z": (1.10, 1.02), "bias": 0.5, "fx": "halo", "text": [
             K("THE PRACTICE"),
-            M("Loosen one grip today.", 1400, size=112),
-            M("Notice the world in an open hand.", 1560, fill=HUE, size=112),
-            S("just one is enough", 1810)]},
+            M("Renunciation here is warmth,", 1400, size=96),
+            M("not coldness.", 1540, fill=HUE, size=96),
+            M("Loosen one grip today.", 1680, size=88),
+            S("just one is enough", 1880)]},
         {"bg": "hands", "z": (1.02, 1.02), "bias": 0.5, "fx": "rings", "text": [
             {"text": "@thethroneofwisdom", "y": 1510, "size": 66, "font": SANS,
              "fill": IVORY, "stroke": 5},
-            M("Follow — one Upanishad at a time.", 1670, lh=90, size=70, fill=HUE),
+            M("Follow \u2014 one Upanishad at a time.", 1670, lh=90, size=70, fill=HUE),
             {"text": "THE UPANISHAD REELS", "y": 1830, "size": 52, "font": SANS,
              "fill": SOURCE, "spaced": True, "spacing": 9, "stroke": 4}]},
-    ]
+   ]
     layers = [text_layer(sc["text"]) for sc in scenes]
 
     rng = np.random.default_rng(2037)
@@ -338,7 +362,7 @@ def main():
     fc = ["[0:a]volume=0.16[pad]"]
     mixes = ["[pad]"]
     for i in range(10):
-        parts += ["-i", str(VOICE / f"seg-{i + 1}.mp3")]
+        parts += ["-i", str(voice_files[i])]
         off = int(vstarts[i] * 1000)
         fc.append(f"[{i + 1}:a]adelay={off}|{off}[v{i}]")
         mixes.append(f"[v{i}]")
