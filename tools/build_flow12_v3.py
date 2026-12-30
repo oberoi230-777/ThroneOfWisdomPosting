@@ -35,7 +35,7 @@ OUT = ROOT / "assets" / "explainers" / "12-hold-the-world-lightly-flow"
 
 W, H = 1080, 1920
 FPS = 25
-GAP, LEAD, END_HOLD = 0.4, 0.25, 1.2
+GAP, LEAD, END_HOLD = 0.45, 0.35, 1.2
 N_STREAM = 2400
 IVORY, SOURCE, HUE, STROKE = (255, 253, 248), (222, 212, 190), (185, 150, 255), (10, 8, 18)
 FD = "/usr/share/fonts/truetype/dejavu/"
@@ -55,6 +55,25 @@ def measure_mp3(path):
     r = subprocess.run([FFMPEG, "-i", str(path)], capture_output=True, text=True)
     m = re.search(r"Duration: (\d+):(\d+):(\d+\.\d+)", r.stderr)
     return int(m.group(1)) * 3600 + int(m.group(2)) * 60 + float(m.group(3))
+
+
+def trimmed_voice_files():
+    """Decode each seg and trim leading/trailing silence (exact sync)."""
+    d = OUT / "voice-trimmed"; d.mkdir(parents=True, exist_ok=True)
+    files = []
+    for i in range(1, 11):
+        out = d / f"seg-{i}.wav"
+        subprocess.run([FFMPEG, "-y", "-i", str(VOICE / f"seg-{i}.mp3"), "-af",
+                        "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.05,"
+                        "areverse,silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.05,areverse",
+                        "-ar", "44100", "-ac", "2", str(out)], check=True, capture_output=True)
+        files.append(out)
+    return files
+
+
+def wav_dur(path):
+    with wave.open(str(path)) as w:
+        return w.getnframes() / w.getframerate()
 
 
 def build_pad(seconds, path):
@@ -222,14 +241,14 @@ def make_scenes():
     def M(text, y, lh=75, size=52, fill=IVORY): return {"text": text, "y": y, "size": size, "font": SANS_B, "fill": fill, "lh": lh, "stroke": 3}
     return [
         [K("HOLD THE WORLD LIGHTLY", 300), M("You can live in the world\nwithout being owned by it.", 360, lh=100, size=70), S("\u012c\u015b\u0101 Upani\u1e63ad 1", 565)],
-        [K("THE OPENING"), M("The whole world is pervaded.", 400), M("So live in it.", 480, fill=HUE), S("a strange, generous line", 595)],
+        [K("THE OPENING"), M("The \u012c\u015b\u0101 Upani\u1e63ad opens", 400, size=48), M("with a strange, generous line.", 480, fill=HUE, size=48), S("the first verse", 595)],
+        [K("THE FIRST LINE"), M("The whole world is pervaded.", 400), M("So live in it.", 480, fill=HUE), S("live in it, lightly", 595)],
         [K("THE INSTRUCTION"), M("Enjoy through renunciation.", 400), M("Do not covet what is anyone's.", 480, fill=HUE), S("the Isha Upanishad, verse one", 595)],
         [K("THE MEANING"), M("It is not telling you to leave.", 400), M("It is telling you how to stay.", 480, fill=HUE), S("participate fully, hold loosely", 595)],
-        [K("THE IMAGE"), M("Hold things like water,", 400), M("not like a fist.", 480, fill=HUE), S("everything you hold is on loan", 595)],
-        [K("THE TRUTH"), M("The years, the roles,", 400), M("the people you love.", 480, fill=HUE), S("they are guests, not possessions", 595)],
-        [K("THE SHAPE OF IT"), M("Renunciation here is warmth,\nnot coldness.", 400, lh=100, size=60), S("you enjoy more by strangling less", 595)],
+        [K("THE IMAGE"), M("Hold things like water,", 400), M("not like a fist.", 480, fill=HUE), S("like water in an open hand", 595)],
+        [K("THE TRUTH"), M("Everything you hold is on loan.", 395, size=46), M("The years, the roles,", 465, fill=HUE, size=46), M("the people you love.", 535, fill=HUE, size=46), S("on loan \u2014 not owned", 615)],
         [M("\u201cThe Lord pervades all this.", 340, lh=80, size=55), M("Enjoy through renunciation.", 420, lh=80, size=55), M("Do not covet what is anyone's.\u201d", 500, lh=80, size=55, fill=HUE), S("\u2014 \u012c\u015b\u0101 Upani\u1e63ad 1", 605)],
-        [K("THE PRACTICE"), M("Loosen one grip today.", 390, size=56), M("Notice the world in an open hand.", 470, fill=HUE, size=56), S("just one is enough", 595)],
+        [K("THE PRACTICE"), M("Renunciation here is warmth,", 385, size=48), M("not coldness.", 460, fill=HUE, size=48), M("Loosen one grip today.", 535, size=44), S("just one is enough", 625)],
         [{"text": "@thethroneofwisdom", "y": 445, "size": 33, "font": SANS, "fill": IVORY, "stroke": 3},
          M("Follow \u2014 one Upanishad at a time.", 525, lh=45, size=35, fill=HUE),
          {"text": "THE UPANISHAD REELS", "y": 625, "size": 26, "font": SANS, "fill": SOURCE, "spaced": True, "spacing": 5, "stroke": 2}],
@@ -244,7 +263,9 @@ def main():
     if args.preview:
         bounds, total = [0.0, 6.0], 6.0
     else:
-        durs = [measure_mp3(VOICE / f"seg-{i}.mp3") for i in range(1, 11)]
+        voice_files = trimmed_voice_files()
+        durs = [wav_dur(f) for f in voice_files]
+        print("trimmed durations:", [f"{d:.2f}" for d in durs], flush=True)
         bounds = [0.0]
         for i, d in enumerate(durs):
             bounds.append(bounds[-1] + d + LEAD + (END_HOLD if i == 9 else GAP))
@@ -290,7 +311,7 @@ def main():
     vstarts = [bounds[i] + LEAD for i in range(10)]
     parts = ["-i", str(pad)]; fc = ["[0:a]volume=0.16[pad]"]; mixes = ["[pad]"]
     for i in range(10):
-        parts += ["-i", str(VOICE / f"seg-{i + 1}.mp3")]
+        parts += ["-i", str(voice_files[i])]
         off = int(vstarts[i] * 1000)
         fc.append(f"[{i + 1}:a]adelay={off}|{off}[v{i}]"); mixes.append(f"[v{i}]")
     fc.append("".join(mixes) + f"amix=inputs={len(mixes)}:duration=longest:normalize=0[out]")
