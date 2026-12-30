@@ -261,6 +261,22 @@
       <a href="../assets/explainers/12-hold-the-world-lightly-flow/poster.png?v=4" download>poster</a></p>
     </div>
   </div>
+
+  <div class="feature" style="margin-top:32px">
+    <video src="../assets/explainers/13-the-knot-flow/explainer-1080.mp4?v=1" poster="../assets/explainers/13-the-knot-flow/poster.png?v=1" controls playsinline preload="metadata"></video>
+    <div class="feature-info">
+      <span class="chip purple">Purple · Flow v3 · Simplified</span>
+      <h3>The Knot of the Heart — FLOW version · 37.9 s</h3>
+      <p class="lines">Your doubt is not a wall. It is a knot.<br>
+      A knot is not the rope — it is the rope tied against itself.<br>
+      <em>One honest question can start it.</em></p>
+      <p class="src">— Muṇḍaka Upaniṣad 2.2.8 · Kaṭha Upaniṣad 6.15 · simple words, captions synced to narration</p>
+      <p class="meta"><a href="../assets/explainers/13-the-knot-flow/explainer-1080.mp4?v=1" download>⬇ 1080 × 1920 flow reel</a> ·
+      <a href="../assets/explainers/13-the-knot-flow/poster.png?v=1" download>poster</a> ·
+      <a href="flow13.html">dedicated page</a></p>
+      <button class="copycap" id="copy-exp13">📋 copy post caption</button>
+    </div>
+  </div>
 </section>
 
 <div class="grid">
@@ -653,6 +669,15 @@
     navigator.clipboard.writeText(EXP12_CAPTION).then(() => {
       exp12Btn.textContent = '✓ caption copied';
       setTimeout(() => (exp12Btn.textContent = '📋 copy post caption'), 1600);
+    });
+  });
+
+  const EXP13_CAPTION = `Your doubt is not a wall. It is a knot.\n\nA knot is not the rope — it is the rope tied against itself. Your mind is not lost, it is twisted. And knots need no tearing: they loosen gently, from one honest thread.\n\nWhen the knot of the heart is cut, all doubts dissolve, and all karma falls away.\n\nFind one thread. Pull it gently today.\n\n— Muṇḍaka Upaniṣad 2.2.8 · Kaṭha Upaniṣad 6.15\n\n#TheKnotOfTheHeart #LettingGo #Doubt #MundakaUpanishad #KathaUpanishad #Upanishad #Vedanta #InnerWork #SanatanaDharma #AncientWisdom #SpiritualWisdom #TheThroneOfWisdom`;
+  const exp13Btn = document.getElementById('copy-exp13');
+  if (exp13Btn) exp13Btn.addEventListener('click', () => {
+    navigator.clipboard.writeText(EXP13_CAPTION).then(() => {
+      exp13Btn.textContent = '✓ caption copied';
+      setTimeout(() => (exp13Btn.textContent = '📋 copy post caption'), 1600);
     });
   });
 </script>
